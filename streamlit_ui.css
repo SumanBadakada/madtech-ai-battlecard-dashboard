@@ -93,3 +93,25 @@
 .sd-dashboard-heading p {margin:.3rem 0 0;color:#dce9f0;line-height:1.5}
 [data-testid="stSidebar"] [role="radiogroup"] label {padding-block:.18rem}
 .bc-table {scrollbar-color:#8c9da9 #e6edf2}
+
+/* Classification tags, peer matrix and rankings */
+.bc-tags {display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.bc-tags span {font-size:.74rem;padding:.2rem .55rem;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#eaf3ff}
+.pc-wrap {overflow-x:auto;border:1px solid #d6dfe1;border-radius:10px;background:#fff}
+table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#172931}
+.pc-matrix th,.pc-matrix td {padding:.55rem .75rem;border-bottom:1px solid #e6ecef;text-align:left;white-space:nowrap}
+.pc-matrix thead th {background:#142b4a;color:#fff;font-weight:600;font-size:.8rem;position:sticky;top:0}
+.pc-matrix thead th.pc-mad {background:#1b4b54}
+.pc-matrix tbody th {font-weight:600;color:#17385e;white-space:normal;min-width:12rem}
+.pc-matrix td.pc-mad {background:#f0f8f6}
+.pc-matrix tbody tr:hover td,.pc-matrix tbody tr:hover th {background:#f5f8fa}
+.pc-chip {display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .5rem;border-radius:6px;font-size:.78rem;font-weight:600}
+.pc-chip.sup {color:#0b6f64;background:#e2f4f1}
+.pc-chip.lim {color:#8a5300;background:#fdf0db}
+.pc-chip.una {color:#a23b31;background:#fbe6e3}
+.pc-chip.unv {color:#5b6b78;background:#eef2f5}
+.pc-na {color:#98a6b0;font-size:.78rem}
+.pc-legend {display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+.rk-type {padding:.6rem 0;border-bottom:1px solid #e6ecef;font-size:.88rem;line-height:1.5;color:#172931}
+.rk-type:last-child {border-bottom:none}
+.rk-label {font-size:.72rem;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:#536672;margin-bottom:.15rem}

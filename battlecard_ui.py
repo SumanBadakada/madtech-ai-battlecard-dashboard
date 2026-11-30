@@ -6,6 +6,7 @@ import json
 import streamlit as st
 
 from product_monitor import feeds
+from peers_ui import classification_chips
 
 from battlecards import (
     directory_entries,
@@ -291,7 +292,7 @@ def battlecards(gate, view):
     st.html(
         f"""<section class="bc-cover"><div><div class="sd-label">Competitive battlecard</div>
     <h1>{escape(name)} <span>vs</span> MADTECH.AI</h1>
-    <p>{escape(card["headline"] or card["overview"])}</p></div>{positioning_map(card)}</section>"""
+    <p>{escape(card["headline"] or card["overview"])}</p>{classification_chips(name)}</div>{positioning_map(card)}</section>"""
     )
     if added:
         st.caption(f"Analyst entry · Updated {card['updated']}")

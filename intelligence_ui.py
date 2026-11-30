@@ -106,10 +106,24 @@ def dashboard():
         <p>Compare product capabilities and review the evidence behind each assessment.</p>
         </section>"""
     )
+    from profiles import INDUSTRIES, TYPES, profile
+
     canonical = [c for c in cards.values() if c.get("edition")]
+    f1, f2, f3 = st.columns([1, 1, 2])
+    types = f1.multiselect("Type", TYPES, placeholder="All types", key="dash_type")
+    industries = f2.multiselect("Industry served", INDUSTRIES, placeholder="All industries", key="dash_industry")
+    canonical = [
+        c
+        for c in canonical
+        if (not types or profile(c["name"])["type"] in types)
+        and (not industries or profile(c["name"])["industry"] in industries)
+    ]
+    if not canonical:
+        st.info("No companies match these filters.")
+        return
     records = pd.DataFrame(feature_rows(canonical))
     choices = sorted(records["Capability"].unique())
-    selection = st.multiselect(
+    selection = f3.multiselect(
         "Capabilities to compare", choices, placeholder="All capabilities"
     )
     selected = records[records["Capability"].isin(selection)] if selection else records

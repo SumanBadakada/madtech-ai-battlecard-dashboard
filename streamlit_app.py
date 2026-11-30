@@ -16,6 +16,7 @@ import streamlit as st
 from chat_ui import chat, streamlit_setting
 from intelligence_ui import dashboard, monitor
 from battlecard_ui import battlecards
+from peers_ui import peer_comparison, rankings
 from app import DATA, SCENARIO, database, enqueue, fingerprint, research
 from research import DEFAULT, LABELS
 
@@ -191,12 +192,18 @@ def main():
         st.session_state.workspace_view = "Battlecard library"
     with st.sidebar:
         st.html(f'<div class="sd-brand">{wordmark()} MADTECH.AI Battlecard Dashboard</div>')
-        view = st.radio("Workspace", ["Landscape dashboard", "Ask a question", "Battlecard library", "Live source monitor", "Find and add companies", "Workflow research"], key="workspace_view")
+        view = st.radio("Workspace", ["Landscape dashboard", "Peer comparison", "Ratings & rankings", "Ask a question", "Battlecard library", "Live source monitor", "Find and add companies", "Workflow research"], key="workspace_view")
     if view == "Ask a question":
         chat()
         return
     if view == "Landscape dashboard":
         dashboard()
+        return
+    if view == "Peer comparison":
+        peer_comparison()
+        return
+    if view == "Ratings & rankings":
+        rankings()
         return
     if view == "Live source monitor":
         monitor()
