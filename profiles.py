@@ -23,8 +23,9 @@ TYPES = [
     "Audience Data",
     "Consulting & Services",
     "Vertical Solutions",
+    "Unclassified",
 ]
-INDUSTRIES = ["General", "Nonprofit", "General & Nonprofit"]
+INDUSTRIES = ["General", "Nonprofit", "General & Nonprofit", "Unclassified"]
 UNCLASSIFIED = {
     "type": "Unclassified",
     "category": "Unclassified",
@@ -73,8 +74,13 @@ def ratings(card):
     return out
 
 
-def canonical_cards():
-    return [c for c in library().values() if c.get("edition")]
+def canonical_cards(cards=None):
+    cards = library() if cards is None else cards
+    reviewed = {identity(c["name"]): c for c in cards.values() if c.get("edition")}
+    for c in cards.values():
+        if c.get("origin") == "Added company" and c.get("features"):
+            reviewed.setdefault(identity(c["name"]), c)
+    return list(reviewed.values())
 
 
 def company_table(cards=None, capabilities=None):

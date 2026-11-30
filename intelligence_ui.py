@@ -5,6 +5,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from market_ui import market_summary
 from battlecards import library
 from viz import STATUS_COLORS, bar_list, card_head, legend, pill, segmented_rows
 from product_monitor import (
@@ -106,9 +107,10 @@ def dashboard():
         <p>Compare product capabilities and review the evidence behind each assessment.</p>
         </section>"""
     )
-    from profiles import INDUSTRIES, TYPES, profile
+    market_summary(cards)
+    from profiles import INDUSTRIES, TYPES, canonical_cards, profile
 
-    canonical = [c for c in cards.values() if c.get("edition")]
+    canonical = canonical_cards(cards)
     f1, f2, f3 = st.columns([1, 1, 2])
     types = f1.multiselect("Type", TYPES, placeholder="All types", key="dash_type")
     industries = f2.multiselect("Industry served", INDUSTRIES, placeholder="All industries", key="dash_industry")
@@ -279,7 +281,7 @@ def dashboard():
     company = st.selectbox("Explore a battlecard", sorted(c["name"] for c in canonical))
     if st.button("Open battlecard"):
         st.session_state.open_company = next(
-            k for k, c in cards.items() if c["name"] == company and c.get("edition")
+            k for k, c in cards.items() if c["name"] == company and c in canonical
         )
         st.rerun()
 

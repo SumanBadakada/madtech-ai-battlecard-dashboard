@@ -181,6 +181,8 @@ def research_overview(run):
 
 def main():
     st.html(Path(__file__).with_name("streamlit_ui.css"))
+    if st.session_state.pop("goto_discovery", False):
+        st.session_state.workspace_view = "Find and add companies"
     if st.session_state.pop("goto_monitor",False):
         st.session_state.workspace_view="Live source monitor"
     if "open_company" in st.session_state:

@@ -24,6 +24,7 @@ INDUSTRY_COLORS = {
     "General": "#2471F8",
     "Nonprofit": "#C2389E",
     "General & Nonprofit": "#E0712E",
+    "Unclassified": "#8391A6",
 }
 
 

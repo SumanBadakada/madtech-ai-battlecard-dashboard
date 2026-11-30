@@ -5,6 +5,7 @@ from html import escape
 import json
 import streamlit as st
 
+from market_ui import discovery_queue
 from product_monitor import feeds
 from peers_ui import classification_chips
 
@@ -204,6 +205,9 @@ def editor(initial, gate, previous=None):
 
 
 def company_search(cards, gate):
+    candidate = discovery_queue(cards)
+    if candidate:
+        editor(draft_from_directory(candidate["name"], candidate["description"], candidate["url"]), gate)
     st.subheader("Find a company")
     with st.form("search_companies"):
         query = st.text_input(

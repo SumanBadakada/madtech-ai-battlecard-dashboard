@@ -75,8 +75,8 @@ def observe(feed):
         )
     if feed["kind"] == "release":
         obj = json.loads(text)
-        info = obj.get("info", obj)
-        version = info.get("version")
+        info = obj.get("info", obj) if isinstance(obj, dict) else None
+        version = info.get("version") if isinstance(info, dict) else None
         if not isinstance(version, str) or not version:
             raise ValueError("Version unavailable")
         return f"{feed['label']} · {version}"
