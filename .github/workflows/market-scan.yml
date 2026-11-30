@@ -1,0 +1,43 @@
+name: Market scan
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/market-scan.yml
+      - market_scan.py
+      - data/source_monitor.json
+
+concurrency:
+  group: market-data-publisher
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: market-data
+          path: publication
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m market_scan publication/snapshot.json
+      - name: Publish snapshot
+        working-directory: publication
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshot.json
+          git commit -m "Refresh market observations and discovery queue"
+          git push origin HEAD:market-data
