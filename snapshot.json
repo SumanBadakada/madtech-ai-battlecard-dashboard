@@ -1,0 +1,1024 @@
+{
+  "version": 1,
+  "checked": 1796057538,
+  "sources": [
+    {
+      "company": "AWS QuickSight",
+      "label": "Pricing page",
+      "url": "https://aws.amazon.com/quick/quicksight/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Accurate Append",
+      "label": "Product page",
+      "url": "https://accurateappend.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Adverity",
+      "label": "Product page",
+      "url": "https://www.adverity.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "AgencyAnalytics",
+      "label": "Pricing page",
+      "url": "https://agencyanalytics.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "AgencyAnalytics",
+      "label": "Product page",
+      "url": "https://agencyanalytics.com/company/about",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Akkio",
+      "label": "Pricing page",
+      "url": "https://www.akkio.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Akkio",
+      "label": "Product page",
+      "url": "https://www.akkio.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Alliant",
+      "label": "Product page",
+      "url": "https://alliantinsight.com/solutions/audience-targeting/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Association Analytics (Acumen)",
+      "label": "Product page",
+      "url": "https://www.associationanalytics.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Audience Republic",
+      "label": "Pricing page",
+      "url": "https://www.audiencerepublic.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Audience Republic",
+      "label": "Product page",
+      "url": "https://audiencerepublic.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "BWF (Groundwork)",
+      "label": "Product page",
+      "url": "https://www.bwf.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Bloomerang",
+      "label": "Product page",
+      "url": "https://bloomerang.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Boomi AI",
+      "label": "Pricing page",
+      "url": "https://boomi.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Boomi AI",
+      "label": "Product page",
+      "url": "https://boomi.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Celigo",
+      "label": "Product page",
+      "url": "https://www.celigo.com/platform/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Civis Analytics",
+      "label": "Product page",
+      "url": "https://www.civisanalytics.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Cuseum",
+      "label": "Product page",
+      "url": "https://cuseum.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "DashThis",
+      "label": "Pricing page",
+      "url": "https://dashthis.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "DashThis",
+      "label": "Product page",
+      "url": "https://dashthis.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Data Axle",
+      "label": "Product page",
+      "url": "https://www.data-axle.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Databox",
+      "label": "Pricing page",
+      "url": "https://databox.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Databox",
+      "label": "Product page",
+      "url": "https://databox.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Dataro",
+      "label": "Product page",
+      "url": "https://dataro.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Datuum",
+      "label": "Product page",
+      "url": "https://datuum.ai/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Dexibit",
+      "label": "Pricing page",
+      "url": "https://dexibit.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "DonorSearch",
+      "label": "Product page",
+      "url": "https://www.donorsearch.net/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Donor Bureau",
+      "label": "Product page",
+      "url": "https://donorbureau.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "DynamO Pricing",
+      "label": "Product page",
+      "url": "https://www.dynamopricing.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Fieldstream",
+      "label": "Product page",
+      "url": "https://www.fieldstream.ai/our-platform",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Fonteva",
+      "label": "Product page",
+      "url": "https://www.fonteva.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Funnel io",
+      "label": "Pricing page",
+      "url": "https://funnel.io/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Fuse AI",
+      "label": "Pricing page",
+      "url": "https://tryfuse.ai/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Fuse AI",
+      "label": "Product page",
+      "url": "https://tryfuse.ai/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Geckoboard",
+      "label": "Pricing page",
+      "url": "https://www.geckoboard.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Givebutter",
+      "label": "Pricing page",
+      "url": "https://givebutter.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Givebutter",
+      "label": "Product page",
+      "url": "https://givebutter.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "GrowthLoop",
+      "label": "Pricing page",
+      "url": "https://www.growthloop.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "GrowthLoop",
+      "label": "Product page",
+      "url": "https://www.growthloop.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Haus",
+      "label": "Product page",
+      "url": "https://www.haus.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Heller Consulting",
+      "label": "Product page",
+      "url": "https://teamheller.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Ignite Procurement",
+      "label": "Product page",
+      "url": "https://www.igniteprocurement.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Improvado",
+      "label": "Product page",
+      "url": "https://improvado.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "JCA",
+      "label": "Product page",
+      "url": "https://www.jcainc.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Keboola",
+      "label": "Pricing page",
+      "url": "https://www.keboola.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Keboola",
+      "label": "Product page",
+      "url": "https://www.keboola.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Keela",
+      "label": "Pricing page",
+      "url": "https://www.keela.co/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Keela",
+      "label": "Product page",
+      "url": "https://www.keela.co/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Keen Decision Systems",
+      "label": "Product page",
+      "url": "https://keends.com/about/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Klipfolio",
+      "label": "Pricing page",
+      "url": "https://www.klipfolio.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Lifesight",
+      "label": "Product page",
+      "url": "https://lifesight.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "M+R Benchmarks",
+      "label": "Product page",
+      "url": "https://mrbenchmarks.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Marketing General (MGI)",
+      "label": "Product page",
+      "url": "https://www.marketinggeneral.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Measured",
+      "label": "Product page",
+      "url": "https://www.measured.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Melissa Data",
+      "label": "Pricing page",
+      "url": "https://www.melissa.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Melissa Data",
+      "label": "Product page",
+      "url": "https://www.melissa.com/data-quality",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Metadata.io",
+      "label": "Product page",
+      "url": "https://metadata.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Mozart Data",
+      "label": "Pricing page",
+      "url": "https://mozartdata.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Mozart Data",
+      "label": "Product page",
+      "url": "https://mozartdata.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Muse",
+      "label": "Product page",
+      "url": "https://www.musesoftware.ai/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Mutinex",
+      "label": "Product page",
+      "url": "https://mutinex.co/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Naylor / Association Adviser",
+      "label": "Product page",
+      "url": "https://www.naylor.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Newton Research",
+      "label": "Product page",
+      "url": "https://www.newtonresearch.ai/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "NinjaCat",
+      "label": "Product page",
+      "url": "https://www.ninjacat.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Octane11",
+      "label": "Pricing page",
+      "url": "https://www.octane11.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Octane11",
+      "label": "Product page",
+      "url": "https://www.octane11.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Omatic",
+      "label": "Product page",
+      "url": "https://omaticsoftware.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Panamplify",
+      "label": "Product page",
+      "url": "https://panamplify.com/solution.html",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Path2Response",
+      "label": "Product page",
+      "url": "https://path2response.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Power BI",
+      "label": "Power BI JavaScript client",
+      "url": "https://registry.npmjs.org/powerbi-client/latest",
+      "checked": 1796057538,
+      "text": "Power BI JavaScript client · 2.25.0",
+      "observed": 1796057538,
+      "status": "Baseline"
+    },
+    {
+      "company": "Power BI",
+      "label": "Pricing page",
+      "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Recast",
+      "label": "Product page",
+      "url": "https://getrecast.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Salesforce Marketing Intelligence",
+      "label": "Pricing page",
+      "url": "https://www.salesforce.com/editions-pricing/marketing-cloud/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Salesforce Marketing Intelligence",
+      "label": "Product page",
+      "url": "https://www.salesforce.com/marketing/analytics/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Salesforce Nonprofit Cloud",
+      "label": "Pricing page",
+      "url": "https://www.salesforce.com/nonprofit/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Sidekick Solutions LLC",
+      "label": "Product page",
+      "url": "https://www.sidekicksolutions.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Singular",
+      "label": "Product page",
+      "url": "https://www.singular.net/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Sogolytics",
+      "label": "Pricing page",
+      "url": "https://www.sogolytics.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Sogolytics",
+      "label": "Product page",
+      "url": "https://www.sogolytics.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Stitch",
+      "label": "Pricing page",
+      "url": "https://www.stitchdata.com/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Stitch",
+      "label": "Product page",
+      "url": "https://www.stitchdata.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Supermetrics",
+      "label": "Product page",
+      "url": "https://supermetrics.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Tableau",
+      "label": "Tableau Server Client SDK",
+      "url": "https://pypi.org/pypi/tableauserverclient/json",
+      "checked": 1796057538,
+      "text": "Tableau Server Client SDK · 0.42",
+      "observed": 1796057538,
+      "status": "Baseline"
+    },
+    {
+      "company": "Tableau",
+      "label": "Pricing page",
+      "url": "https://www.tableau.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "TapClicks",
+      "label": "Pricing page",
+      "url": "https://www.tapclicks.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "TapClicks",
+      "label": "Product page",
+      "url": "https://www.tapclicks.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "The Digital Co-Op",
+      "label": "Product page",
+      "url": "https://thedigitalco-op.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Tixly",
+      "label": "Pricing page",
+      "url": "https://tixly.com/product/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Tixly",
+      "label": "Product page",
+      "url": "https://tixly.com/product",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Triple Whale",
+      "label": "Product page",
+      "url": "https://www.triplewhale.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "VeraData",
+      "label": "Product page",
+      "url": "https://www.veradata.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Virtuous",
+      "label": "Pricing page",
+      "url": "https://virtuous.org/pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Virtuous",
+      "label": "Product page",
+      "url": "https://virtuous.org/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "WealthEngine",
+      "label": "Product page",
+      "url": "https://wealthengine.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Whatagraph",
+      "label": "Pricing page",
+      "url": "https://whatagraph.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Whatagraph",
+      "label": "Product page",
+      "url": "https://whatagraph.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Wiland",
+      "label": "Product page",
+      "url": "https://wiland.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Wisely by Gravyty",
+      "label": "Product page",
+      "url": "https://gravyty.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Zapier",
+      "label": "Zapier Platform Core",
+      "url": "https://registry.npmjs.org/zapier-platform-core/latest",
+      "checked": 1796057538,
+      "text": "Zapier Platform Core · 19.3.0",
+      "observed": 1796057538,
+      "status": "Baseline"
+    },
+    {
+      "company": "Zapier",
+      "label": "Pricing page",
+      "url": "https://zapier.com/pricing",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Zapier",
+      "label": "Product page",
+      "url": "https://zapier.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Zoho Marketing Plus",
+      "label": "Pricing page",
+      "url": "https://www.zoho.com/marketingplus/pricing.html",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Zoho Marketing Plus",
+      "label": "Product page",
+      "url": "https://www.zoho.com/marketingplus/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "iMIS",
+      "label": "Product page",
+      "url": "https://www.imis.com/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "integrate.io",
+      "label": "Product page",
+      "url": "https://www.integrate.io/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "Fivetran",
+      "label": "Connector SDK",
+      "url": "https://pypi.org/pypi/fivetran-connector-sdk/json",
+      "checked": 1796057538,
+      "text": "Connector SDK · 3.1.3",
+      "observed": 1796057538,
+      "status": "Baseline"
+    },
+    {
+      "company": "MADTECH.AI",
+      "label": "Pricing page",
+      "url": "https://madtech.ai/plans-and-pricing/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    },
+    {
+      "company": "MADTECH.AI",
+      "label": "iPaaS product page",
+      "url": "https://madtech.ai/ipaas/",
+      "checked": 1796057538,
+      "status": "Unavailable",
+      "error": "Source could not be read"
+    }
+  ],
+  "directories": {
+    "Integration directory": "Checked",
+    "YC directory": "Checked"
+  },
+  "candidates": [
+    {
+      "name": "Airbyte",
+      "description": "Airbyte is an open-source data integration engine that helps you consolidate your data in your data warehouses, lakes and databases.",
+      "url": "https://raw.githubusercontent.com/pawl/awesome-etl/master/README.md",
+      "provider": "Integration directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Alteryx",
+      "description": "combines data preparation, data blending, and analytics — predictive, statistical, and spatial — in a visual workflow designer.",
+      "url": "https://raw.githubusercontent.com/pawl/awesome-etl/master/README.md",
+      "provider": "Integration directory",
+      "reason": "Listed in the ETL cloud services directory",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "AWS Glue",
+      "description": "a serverless data integration service that makes it easy for analytics users to discover, prepare, move, and integrate data from multiple sources.",
+      "url": "https://raw.githubusercontent.com/pawl/awesome-etl/master/README.md",
+      "provider": "Integration directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Cloud Data Fusion",
+      "description": "Fully managed, cloud-native data integration platform.",
+      "url": "https://raw.githubusercontent.com/pawl/awesome-etl/master/README.md",
+      "provider": "Integration directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "DevFlight",
+      "description": "Managed equipment data pipelines for manufacturers",
+      "url": "https://www.ycombinator.com/companies/devflight",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Etleap",
+      "description": "Etleap is an ETL solution for creating perfect data pipelines. ",
+      "url": "https://www.ycombinator.com/companies/etleap",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Hevo",
+      "description": "a no-code data movement platform that is usable by your most technical as well as your non-technical and business users.",
+      "url": "https://raw.githubusercontent.com/pawl/awesome-etl/master/README.md",
+      "provider": "Integration directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Interstate Analytics",
+      "description": "Multi-Touch Marketing Analytics",
+      "url": "https://www.ycombinator.com/companies/interstate-analytics",
+      "provider": "YC directory",
+      "reason": "Marketing analytics",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Microsoft Azure Data Factory",
+      "description": "A fully managed, serverless data integration service that helps you visually integrate data sources with more than 90 built-in, maintenance-free connectors.",
+      "url": "https://raw.githubusercontent.com/pawl/awesome-etl/master/README.md",
+      "provider": "Integration directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "MovingLake",
+      "description": "Realtime Data Connectors",
+      "url": "https://www.ycombinator.com/companies/movinglake",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Pachyderm",
+      "description": "Data Versioning, Data Pipelines, and Data Lineage",
+      "url": "https://www.ycombinator.com/companies/pachyderm",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "PeerDB",
+      "description": "Fast, native ETL for Postgres 🐘 🚀",
+      "url": "https://www.ycombinator.com/companies/peerdb",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Tarsal",
+      "description": "Data pipeline for your security data lake.",
+      "url": "https://www.ycombinator.com/companies/tarsal",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Tenjin",
+      "description": "Mobile marketing analytics and infrastructure",
+      "url": "https://www.ycombinator.com/companies/tenjin",
+      "provider": "YC directory",
+      "reason": "Marketing analytics",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Tolemi",
+      "description": "Data integration & insights for state and local governments",
+      "url": "https://www.ycombinator.com/companies/tolemi",
+      "provider": "YC directory",
+      "reason": "Data integration",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    },
+    {
+      "name": "Upwave",
+      "description": "Marketing analytics for the world's biggest brand marketers",
+      "url": "https://www.ycombinator.com/companies/upwave",
+      "provider": "YC directory",
+      "reason": "Marketing analytics",
+      "first_seen": 1796057538,
+      "last_seen": 1796057538
+    }
+  ]
+}
