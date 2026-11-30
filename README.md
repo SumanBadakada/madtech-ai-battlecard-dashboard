@@ -2,7 +2,7 @@
 
 A single-workspace competitor research tool for iPaaS sales and product teams.
 
-[Open MADTECH.AI Battlecard Dashboard on Streamlit](https://signal-desk.streamlit.app/)
+[Open MADTECH.AI Battlecard Dashboard on Streamlit](https://madtech-ai-battlecard-dashboard.streamlit.app/)
 
 [Deploy to Render](https://render.com/deploy?repo=https://github.com/SumanBadakada/Signal-Desk) and grant Render access to this repository. Once the service is live, open its URL and sign in as `analyst` with the generated `MADTECH_PASSWORD` from the service’s Environment settings. The free instance sleeps when idle, and its local research history can reset on restart or redeploy.
 
