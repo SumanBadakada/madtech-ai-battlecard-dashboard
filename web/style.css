@@ -45,7 +45,6 @@ header {
   font-weight: 750;
   font-size: 21px;
   letter-spacing: -0.8px;
-  white-space: nowrap;
 }
 .mark {
   display: flex;
@@ -515,6 +514,10 @@ fieldset {
   header {
     gap: 10px;
     padding: 0 16px;
+  }
+  .brand {
+    font-size: 17px;
+    line-height: 1.15;
   }
   .workspace {
     display: none;

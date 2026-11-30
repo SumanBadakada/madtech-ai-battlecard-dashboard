@@ -154,7 +154,7 @@ async def lifespan(app):
     thread.join(2)
 
 
-app = FastAPI(title="Signal Desk", version="1", lifespan=lifespan)
+app = FastAPI(title="MADTECH.AI Battlecard Dashboard", version="1", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -164,7 +164,7 @@ async def protect_shared_workspace(request: Request, call_next):
         scheme, _, credentials = request.headers.get("Authorization", "").partition(" ")
         expected = base64.b64encode(f"analyst:{password}".encode())
         if scheme.lower() != "basic" or not hmac.compare_digest(credentials.encode(), expected):
-            return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="Signal Desk"'})
+            return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="MADTECH.AI Battlecard Dashboard"'})
     return await call_next(request)
 
 

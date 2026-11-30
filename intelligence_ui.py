@@ -58,7 +58,7 @@ def feature_rows(cards):
 def dashboard():
     cards = library()
     st.html(
-        '<div class="sd-heading">Signal Desk <span>Market intelligence</span></div>'
+        '<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Market intelligence</span></div>'
     )
     st.html(
         """<section class="sd-dashboard-heading">
@@ -235,7 +235,7 @@ def dashboard():
 def monitor():
     init_monitor()
     st.html(
-        '<div class="sd-heading">Signal Desk <span>Product intelligence</span></div>'
+        '<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Product intelligence</span></div>'
     )
     st.title("Live source monitor")
     st.caption(

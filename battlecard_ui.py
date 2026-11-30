@@ -270,7 +270,7 @@ def battlecards(gate, view):
         return
     heading, action = st.columns([3, 1], vertical_alignment="center")
     heading.html(
-        '<div class="sd-heading">Signal Desk <span>Competitive intelligence</span></div>'
+        '<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Competitive intelligence</span></div>'
     )
     action.button(
         "Find a company",

@@ -1,8 +1,8 @@
-# Signal Desk
+# MADTECH.AI Battlecard Dashboard
 
 A single-workspace competitor research tool for iPaaS sales and product teams.
 
-[Open Signal Desk on Streamlit](https://signal-desk.streamlit.app/)
+[Open MADTECH.AI Battlecard Dashboard on Streamlit](https://signal-desk.streamlit.app/)
 
 [Deploy to Render](https://render.com/deploy?repo=https://github.com/SumanBadakada/Signal-Desk) and grant Render access to this repository. Once the service is live, open its URL and sign in as `analyst` with the generated `SIGNAL_PASSWORD` from the service’s Environment settings. The free instance sleeps when idle, and its local research history can reset on restart or redeploy.
 
@@ -23,4 +23,4 @@ Run the public battlecard library with `streamlit run streamlit_app.py`. **Find 
 
 The landscape dashboard aggregates the refreshed July 2026 cards. In **Live source monitor**, choose a product and refresh now or enable five-minute checks while the view is open. Product-page excerpts and SDK versions have separate timestamps and history in SQLite. Ratings and commercial claims retain their source date.
 
-**Ask Signal Desk** answers from battlecards and saved monitor readings, with session-only follow-ups. The evidence lookup works without an API key. To enable optional AI summaries, set `SIGNAL_CHAT_API_KEY` in Streamlit secrets to an OpenAI API key. Visitors can then opt in to sending their questions and matching excerpts to OpenAI, using the host’s API quota. Override the model with `SIGNAL_CHAT_MODEL` if needed.
+**Ask a question** answers from battlecards and saved monitor readings, with session-only follow-ups. The evidence lookup works without an API key. To enable optional AI summaries, set `SIGNAL_CHAT_API_KEY` in Streamlit secrets to an OpenAI API key. Visitors can then opt in to sending their questions and matching excerpts to OpenAI, using the host’s API quota. Override the model with `SIGNAL_CHAT_MODEL` if needed.

@@ -1,4 +1,4 @@
-"""Streamlit front end for Signal Desk (for Streamlit Community Cloud).
+"""Streamlit front end for MADTECH.AI Battlecard Dashboard (for Streamlit Community Cloud).
 
 Reuses the research engine and SQLite storage from app.py; runs research
 inline instead of through the FastAPI background worker.
@@ -20,7 +20,7 @@ from battlecard_ui import battlecards
 from app import DATA, SCENARIO, database, enqueue, fingerprint, research
 from research import DEFAULT, LABELS
 
-st.set_page_config(page_title="Signal Desk", page_icon=":material/insights:", layout="wide")
+st.set_page_config(page_title="MADTECH.AI Battlecard Dashboard", page_icon=":material/insights:", layout="wide")
 
 PATTERNS = {
     "ads": r"google ads|adwords",
@@ -44,7 +44,7 @@ def gate():
     password = secret_password()
     if not password or st.session_state.get("authed"):
         return
-    st.title("Signal Desk")
+    st.title("MADTECH.AI Battlecard Dashboard")
     entered = st.text_input("Password", type="password")
     if entered:
         if hmac.compare_digest(entered.encode(), password.encode()):
@@ -198,9 +198,9 @@ def main():
         st.session_state.card_selection = st.session_state.pop("open_company")
         st.session_state.workspace_view = "Battlecard library"
     with st.sidebar:
-        st.html(f'<div class="sd-brand">{wordmark()} Signal Desk</div>')
-        view = st.radio("Workspace", ["Landscape dashboard", "Ask Signal Desk", "Battlecard library", "Live source monitor", "Find and add companies", "Workflow research"], key="workspace_view")
-    if view == "Ask Signal Desk":
+        st.html(f'<div class="sd-brand">{wordmark()} MADTECH.AI Battlecard Dashboard</div>')
+        view = st.radio("Workspace", ["Landscape dashboard", "Ask a question", "Battlecard library", "Live source monitor", "Find and add companies", "Workflow research"], key="workspace_view")
+    if view == "Ask a question":
         chat()
         return
     if view == "Landscape dashboard":
@@ -217,7 +217,7 @@ def main():
     process_pending()
     heading, action = st.columns([3, 1], vertical_alignment="center")
     with heading:
-        st.html(f'<div class="sd-heading">{wordmark()} Signal Desk <span>Competitor research</span></div>')
+        st.html(f'<div class="sd-heading">{wordmark()} MADTECH.AI Battlecard Dashboard <span>Competitor research</span></div>')
     with action:
         if st.button("New research", icon=":material/add:", type="primary", width="stretch"):
             new_research_form()
