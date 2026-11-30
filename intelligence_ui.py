@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from battlecards import library
+from viz import STATUS_COLORS, bar_list, card_head, legend, pill, segmented_rows
 from product_monitor import (
     feeds,
     history,
@@ -42,6 +43,7 @@ def styled(chart):
             titleFontWeight=500,
             titlePadding=10,
             gridColor=GRID,
+            gridDash=[3, 4],
             domain=False,
             ticks=False,
             labelPadding=8,
@@ -52,7 +54,7 @@ def styled(chart):
             title=None,
             labelColor=INK,
             labelFontSize=13,
-            symbolType="square",
+            symbolType="circle",
             symbolSize=140,
             columnPadding=18,
             padding=0,
@@ -132,9 +134,11 @@ def dashboard():
         "Unverified assessments", int((selected.Status == "Unverified").sum())
     )
     with st.container(border=True):
-        st.subheader("How products compare")
-        st.caption(
-            "Up to 12 products, ranked by supported capabilities. Each segment counts assessments in the current selection."
+        st.html(
+            card_head(
+                "How products compare",
+                "Top 12 products by supported capabilities. Each bar splits the product's assessments by status. Hover a segment for detail.",
+            )
         )
         counts = (
             selected.groupby(["Company", "Status"])
@@ -142,55 +146,24 @@ def dashboard():
             .unstack(fill_value=0)
             .reindex(columns=STATES, fill_value=0)
         )
-        top = counts.sort_values(
-            ["Supported", "Limited"], ascending=False, kind="stable"
-        ).head(12)
-        chartdata = top.reset_index().melt(
-            id_vars="Company", var_name="Status", value_name="Assessments"
-        )
-        chartdata["Order"] = chartdata.Status.map({v: i for i, v in enumerate(STATES)})
-        chartdata = chartdata[chartdata.Assessments > 0]
-        totals = top.sum(axis=1)
-        chartdata["Total"] = chartdata.Company.map(totals)
-        chartdata["Share"] = chartdata.Assessments / chartdata.Total
-        y = alt.Y(
-            "Company:N",
-            sort=list(top.index),
-            title=None,
-            axis=alt.Axis(labelLimit=200, labelOverlap=False, labelFontWeight=500, labelColor=INK),
-        )
-        bars = (
-            alt.Chart(chartdata)
-            .mark_bar(height=18, stroke=SURFACE, strokeWidth=2)
-            .encode(
-                y=y,
-                x=alt.X(
-                    "Assessments:Q",
-                    stack="zero",
-                    title="Capability assessments",
-                    scale=alt.Scale(domain=[0, float(totals.max()) * 1.25], nice=False),
-                    axis=alt.Axis(tickMinStep=1, grid=True, gridDash=[2, 3]),
-                ),
-                color=alt.Color("Status:N", scale=alt.Scale(domain=STATES, range=COLORS)),
-                order=alt.Order("Order:Q"),
-                tooltip=[
-                    alt.Tooltip("Company:N"),
-                    alt.Tooltip("Status:N"),
-                    alt.Tooltip("Assessments:Q"),
-                    alt.Tooltip("Share:Q", title="Share of assessments", format=".0%"),
+        top = counts.sort_values(["Supported", "Limited"], ascending=False, kind="stable").head(12)
+        st.html(legend([(s, STATUS_COLORS[s]) for s in STATES]))
+        st.html(
+            segmented_rows(
+                [
+                    {
+                        "label": name,
+                        "counts": row.to_dict(),
+                        "right": pill(f"{int(row['Supported'])} supported"),
+                    }
+                    for name, row in top.iterrows()
                 ],
+                STATES,
+                STATUS_COLORS,
+                int(top.sum(axis=1).max()),
+                "assessments",
             )
         )
-        supported = top.reset_index()[["Company", "Supported"]]
-        supported["Total"] = supported.Company.map(totals)
-        supported["Label"] = supported.Supported.astype(str) + " supported"
-        labels = (
-            alt.Chart(supported)
-            .mark_text(align="left", dx=8, fontSize=12, fontWeight=600, color="#295397")
-            .encode(y=y, x=alt.X("Total:Q", axis=None), text="Label:N")
-        )
-        chart = (bars + labels).properties(height=alt.Step(30))
-        st.altair_chart(styled(chart), width="stretch")
         with st.expander("View all products and counts"):
             st.dataframe(counts, width="stretch")
     analysis = st.segmented_control(
@@ -205,50 +178,47 @@ def dashboard():
             if card["name"] not in counts.index:
                 continue
             scores = card["reviews"].get("ratings", {})
-            if all(key in scores for key in ("G2", "Capterra")):
-                ratings.append(
-                    {
-                        "Company": card["name"],
-                        **{
-                            key: float(scores[key].split("/")[0])
-                            for key in ("G2", "Capterra")
-                        },
-                    }
+            parsed = {}
+            for key in ("G2", "Capterra"):
+                m = re.search(r"(\d(?:\.\d+)?)\s*/\s*5", str(scores.get(key, "")))
+                if m:
+                    parsed[key] = float(m.group(1))
+            if len(parsed) == 2:
+                ratings.append({"Company": card["name"], **parsed})
+        with st.container(border=True):
+            st.html(
+                card_head(
+                    "G2 vs. Capterra ratings",
+                    "Products rated on both sites. Points above the dashed line score higher on Capterra; the lowest-rated are named.",
                 )
-        st.caption(
-            "Source-edition ratings on a five-point scale. Only products with numeric scores on both platforms are plotted."
-        )
-        if ratings:
-            frame = pd.DataFrame(ratings)
-            low = max(0.0, min(frame.G2.min(), frame.Capterra.min()) - 0.2)
-            low = float(int(low * 2) / 2)
-            domain = [low, 5]
-            x = alt.X("G2:Q", title="G2 rating", scale=alt.Scale(domain=domain, nice=False))
-            yy = alt.Y("Capterra:Q", title="Capterra rating", scale=alt.Scale(domain=domain, nice=False))
-            parity = (
-                alt.Chart(pd.DataFrame({"G2": domain, "Capterra": domain}))
-                .mark_line(color="#AEBBC4", strokeDash=[4, 4], strokeWidth=1.5)
-                .encode(x=x, y=yy)
             )
-            points = (
-                alt.Chart(frame)
-                .mark_circle(size=150, color=BLUE, opacity=0.85, stroke=SURFACE, strokeWidth=1.5)
-                .encode(x=x, y=yy, tooltip=["Company:N", "G2:Q", "Capterra:Q"])
-            )
-            # Name the products furthest from the pack.
-            frame["Gap"] = (frame.G2 + frame.Capterra)
-            outliers = frame.nsmallest(min(4, len(frame)), "Gap")
-            names = (
-                alt.Chart(outliers)
-                .mark_text(align="left", dx=9, fontSize=12, color=INK_2)
-                .encode(x=x, y=yy, text="Company:N")
-            )
-            st.caption("Dashed line marks equal scores on both sites. The lowest-rated products are named.")
-            st.altair_chart(styled((parity + points + names).properties(height=380)), width="stretch")
-            with st.expander("Rating details"):
-                st.dataframe(ratings, hide_index=True)
-        else:
-            st.info("No products in this selection have both ratings.")
+            if ratings:
+                frame = pd.DataFrame(ratings)
+                low = float(int(max(0.0, min(frame.G2.min(), frame.Capterra.min()) - 0.2) * 2) / 2)
+                domain = [low, 5]
+                x = alt.X("G2:Q", title="G2 rating", scale=alt.Scale(domain=domain, nice=False))
+                yy = alt.Y("Capterra:Q", title="Capterra rating", scale=alt.Scale(domain=domain, nice=False))
+                parity = (
+                    alt.Chart(pd.DataFrame({"G2": domain, "Capterra": domain}))
+                    .mark_line(color="#B9A4F5", strokeDash=[5, 5], strokeWidth=1.5)
+                    .encode(x=x, y=yy)
+                )
+                points = (
+                    alt.Chart(frame)
+                    .mark_circle(size=170, color=BLUE, opacity=0.9, stroke=SURFACE, strokeWidth=2)
+                    .encode(x=x, y=yy, tooltip=["Company:N", "G2:Q", "Capterra:Q"])
+                )
+                frame["Sum"] = frame.G2 + frame.Capterra
+                names = (
+                    alt.Chart(frame.nsmallest(min(4, len(frame)), "Sum"))
+                    .mark_text(align="left", dx=11, fontSize=12.5, fontWeight=500, color=INK)
+                    .encode(x=x, y=yy, text="Company:N")
+                )
+                st.altair_chart(styled((parity + points + names).properties(height=400)), width="stretch")
+                with st.expander("Rating details"):
+                    st.dataframe(frame.drop(columns="Sum"), hide_index=True)
+            else:
+                st.info("No products in this selection have both ratings.")
     elif analysis == "Recent source checks":
         init_monitor()
         latest = latest_checks()
@@ -274,10 +244,6 @@ def dashboard():
             st.session_state.goto_monitor = True
             st.rerun()
     else:
-        st.subheader("Capability coverage")
-        st.caption(
-            "Share marked supported among cards assessing each capability. Hover for the numerator and denominator."
-        )
         by_cap = (
             selected.assign(yes=selected.Status.eq("Supported"))
             .groupby("Capability")
@@ -285,58 +251,31 @@ def dashboard():
             .reset_index()
         )
         by_cap["Share"] = by_cap["sum"] / by_cap["count"]
-        by_cap["Sample"] = by_cap["count"].map(
-            lambda n: "5+ products assessed" if n >= 5 else "Fewer than 5 assessed"
-        )
-        by_cap["Label"] = by_cap.apply(
-            lambda r: f"{r.Share:.0%}  ·  {int(r['sum'])} of {int(r['count'])}", axis=1
-        )
-        # Well-sampled capabilities first; thin samples sink below them.
         by_cap["Solid"] = by_cap["count"] >= 5
-        order = list(
-            by_cap.sort_values(["Solid", "Share", "count"], ascending=False).Capability
-        )
-        y = alt.Y(
-            "Capability:N",
-            sort=order,
-            title=None,
-            axis=alt.Axis(labelLimit=260, labelOverlap=False, labelColor=INK),
-        )
-        x = alt.X(
-            "Share:Q",
-            title="Share of assessments marked supported",
-            axis=alt.Axis(format="%", values=[0, 0.25, 0.5, 0.75, 1], gridDash=[2, 3]),
-            scale=alt.Scale(domain=[0, 1.18]),
-        )
-        bar = (
-            alt.Chart(by_cap)
-            .mark_bar(height=12, cornerRadius=6)
-            .encode(
-                x=x,
-                y=y,
-                color=alt.Color(
-                    "Sample:N",
-                    scale=alt.Scale(
-                        domain=["5+ products assessed", "Fewer than 5 assessed"],
-                        range=[BLUE, LIGHT_BLUE],
-                    ),
-                ),
-                tooltip=[
-                    "Capability",
-                    alt.Tooltip("sum:Q", title="Supported"),
-                    alt.Tooltip("count:Q", title="Assessed"),
-                    alt.Tooltip("Share:Q", format=".0%"),
-                ],
+        by_cap = by_cap.sort_values(["Solid", "Share", "count"], ascending=False)
+        with st.container(border=True):
+            st.html(
+                card_head(
+                    "Capability coverage",
+                    "Share of assessed products marked supported for each capability. Greyed rows rest on fewer than 5 products.",
+                )
             )
-        )
-        text = (
-            alt.Chart(by_cap)
-            .mark_text(align="left", dx=8, fontSize=12, color=INK_2)
-            .encode(y=y, x=x, text="Label:N")
-        )
-        st.altair_chart(
-            styled((bar + text).properties(height=alt.Step(28))), width="stretch"
-        )
+            st.html(
+                bar_list(
+                    [
+                        {
+                            "label": r.Capability,
+                            "value": r.Share,
+                            "display": f"{r.Share:.0%}",
+                            "sub": f"{int(r['sum'])} of {int(r['count'])}",
+                            "muted": not r.Solid,
+                            "tip": f"{r.Capability}: {int(r['sum'])} of {int(r['count'])} products supported",
+                        }
+                        for _, r in by_cap.iterrows()
+                    ],
+                    max_value=1,
+                )
+            )
     company = st.selectbox("Explore a battlecard", sorted(c["name"] for c in canonical))
     if st.button("Open battlecard"):
         st.session_state.open_company = next(

@@ -3,15 +3,13 @@
 from collections import Counter
 from html import escape
 
-import altair as alt
 import pandas as pd
 import streamlit as st
 
-from intelligence_ui import INK, INK_2, SURFACE, BLUE, LIGHT_BLUE, feature_rows, styled
+from intelligence_ui import feature_rows
+from viz import INDUSTRY_COLORS, bar_list, card_head, legend, segmented_rows
 from profiles import INDUSTRIES, TYPES, canonical_cards, company_table, profile, rank
 
-# Industry colours: first three slots of the validated categorical palette.
-INDUSTRY_COLORS = [BLUE, "#8650CD", "#CE923F"]
 CHIP = {
     "Supported": ("✓", "sup"),
     "Limited": ("!", "lim"),
@@ -53,38 +51,16 @@ def classification_filters(table, key, with_category=True):
 
 
 def landscape_chart(view):
-    data = view.groupby(["Type", "Industry"]).size().reset_index(name="Companies")
-    data["Order"] = data.Industry.map({v: i for i, v in enumerate(INDUSTRIES)})
-    order = [t for t in TYPES if t in set(data.Type)] + sorted(set(data.Type) - set(TYPES))
-    totals = data.groupby("Type").Companies.sum().reset_index()
-    y = alt.Y("Type:N", sort=order, title=None, axis=alt.Axis(labelColor=INK, labelFontWeight=500, labelLimit=200))
-    bars = (
-        alt.Chart(data)
-        .mark_bar(height=20, stroke=SURFACE, strokeWidth=2)
-        .encode(
-            y=y,
-            x=alt.X(
-                "Companies:Q",
-                stack="zero",
-                title="Companies",
-                axis=alt.Axis(tickMinStep=1, gridDash=[2, 3]),
-                scale=alt.Scale(domain=[0, float(totals.Companies.max()) * 1.15], nice=False),
-            ),
-            color=alt.Color(
-                "Industry:N",
-                scale=alt.Scale(domain=INDUSTRIES, range=INDUSTRY_COLORS),
-                sort=INDUSTRIES,
-            ),
-            order=alt.Order("Order:Q"),
-            tooltip=["Type:N", "Industry:N", "Companies:Q"],
-        )
+    data = view.groupby(["Type", "Industry"]).size().unstack(fill_value=0)
+    data = data.reindex(columns=INDUSTRIES, fill_value=0)
+    order = [t for t in TYPES if t in data.index] + sorted(set(data.index) - set(TYPES))
+    rows = [
+        {"label": t, "counts": data.loc[t].to_dict(), "right": f"<b>{int(data.loc[t].sum())}</b>"}
+        for t in order
+    ]
+    return legend([(i, INDUSTRY_COLORS[i]) for i in INDUSTRIES]) + segmented_rows(
+        rows, INDUSTRIES, INDUSTRY_COLORS, int(data.sum(axis=1).max()), "companies"
     )
-    labels = (
-        alt.Chart(totals)
-        .mark_text(align="left", dx=8, fontSize=12.5, fontWeight=600, color=INK)
-        .encode(y=y, x=alt.X("Companies:Q", axis=None), text="Companies:Q")
-    )
-    return styled((bars + labels).properties(height=alt.Step(32)))
 
 
 def matrix_html(cards, capabilities):
@@ -141,12 +117,11 @@ def peer_comparison():
         return
 
     with st.container(border=True):
-        st.subheader("Landscape by type and industry")
-        st.caption("Companies in the current selection, split by the industry they serve.")
-        st.altair_chart(landscape_chart(view), width="stretch")
+        st.html(card_head("Landscape by type and industry", "Companies in the current selection, split by the industry they serve. Hover a segment for detail."))
+        st.html(landscape_chart(view))
 
     with st.container(border=True):
-        st.subheader("Peer table")
+        st.html(card_head("Peer table"))
         st.caption(
             "Capability score = (supported + half of limited) ÷ capabilities assessed"
             + (" for the selected capabilities." if capabilities else ".")
@@ -168,7 +143,7 @@ def peer_comparison():
         )
 
     with st.container(border=True):
-        st.subheader("Head-to-head")
+        st.html(card_head("Head-to-head"))
         st.caption("Pick up to six peers. MADTECH.AI is always shown first.")
         ranked = view.sort_values(["Capability score", "Supported"], ascending=False).Company.tolist()
         picks = st.multiselect(
@@ -187,50 +162,21 @@ def peer_comparison():
 
 
 def rank_chart(top):
-    data = top.assign(Score=(top.Composite * 100).round(0))
-    data["Label"] = data.Score.map(lambda v: f"{v:.0f}")
-    y = alt.Y(
-        "Company:N",
-        sort=list(data.Company),
-        title=None,
-        axis=alt.Axis(labelColor=INK, labelFontWeight=500, labelLimit=220),
-    )
-    bars = (
-        alt.Chart(data)
-        .mark_bar(height=16, cornerRadiusEnd=4)
-        .encode(
-            y=y,
-            x=alt.X(
-                "Score:Q",
-                title="Composite score (0–100)",
-                scale=alt.Scale(domain=[0, 105], nice=False),
-                axis=alt.Axis(values=[0, 25, 50, 75, 100], gridDash=[2, 3]),
-            ),
-            color=alt.Color(
-                "Basis:N",
-                scale=alt.Scale(
-                    domain=["Capabilities + ratings", "Capabilities only"], range=[BLUE, LIGHT_BLUE]
-                ),
-            ),
-            tooltip=[
-                alt.Tooltip("Rank:Q"),
-                alt.Tooltip("Company:N"),
-                alt.Tooltip("Type:N"),
-                alt.Tooltip("Industry:N"),
-                alt.Tooltip("Score:Q", title="Composite"),
-                alt.Tooltip("Capability score:Q", format=".0%"),
-                alt.Tooltip("Rating:Q", format=".1f", title="Avg. rating"),
-                alt.Tooltip("Reviews:Q", title="Review count"),
-                alt.Tooltip("Basis:N"),
-            ],
+    rows = []
+    for _, r in top.iterrows():
+        rating = f" · rating {r.Rating:.1f}" if pd.notna(r.Rating) else " · no rating"
+        rows.append(
+            {
+                "label": r.Company,
+                "sub": r.Type,
+                "value": r.Composite * 100,
+                "display": f"{r.Composite * 100:.0f}",
+                "muted": r.Basis == "Capabilities only",
+                "tip": f"#{int(r.Rank)} {r.Company} — composite {r.Composite * 100:.0f}/100 · "
+                f"capabilities {r['Capability score']:.0%}{rating}",
+            }
         )
-    )
-    labels = (
-        alt.Chart(data)
-        .mark_text(align="left", dx=7, fontSize=12, fontWeight=600, color=INK_2)
-        .encode(y=y, x=alt.X("Score:Q", axis=None), text="Label:N")
-    )
-    return styled((bars + labels).properties(height=alt.Step(28)))
+    return bar_list(rows, max_value=100, ranked=True)
 
 
 def rankings():
@@ -274,10 +220,10 @@ def rankings():
 
     left, right = st.columns([3, 2], gap="large")
     with left, st.container(border=True):
-        st.subheader("Top 15")
-        st.altair_chart(rank_chart(ranked.head(15)), width="stretch")
+        st.html(card_head("Top 15", "Composite score out of 100. Lighter bars are ranked on capabilities only (no customer rating)."))
+        st.html(rank_chart(ranked.head(15)))
     with right, st.container(border=True):
-        st.subheader("Leaders by type")
+        st.html(card_head("Leaders by type", "Top three in each type under the current weighting."))
         rows = []
         for t in [t for t in TYPES if t in set(ranked.Type)]:
             top = ranked[ranked.Type == t].head(3)
@@ -288,7 +234,7 @@ def rankings():
         st.html("".join(rows))
 
     with st.container(border=True):
-        st.subheader("Full leaderboard")
+        st.html(card_head("Full leaderboard"))
         cols = ["Rank", "Rank in type", "Company", "Type", "Industry", "Composite", "Capability score",
                 "G2", "Capterra", "Reviews", "Basis"]
         out = ranked[cols].assign(Composite=(ranked.Composite * 100).round(1))
