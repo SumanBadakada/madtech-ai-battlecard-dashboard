@@ -17,21 +17,22 @@ from product_monitor import (
 )
 
 STATES = ["Supported", "Limited", "Unavailable", "Unverified"]
-# Validated for colour-vision deficiency; Unverified is a deliberate neutral.
-COLORS = ["#0E9384", "#E39B2F", "#C9574B", "#C3CDD5"]
-TEAL = COLORS[0]
-INK = "#172931"
-INK_2 = "#536672"
-GRID = "#E6ECEF"
+# Status labels accompany each color in the charts.
+COLORS = ["#2471F8", "#AD741C", "#A64040", "#BBC7D9"]
+BLUE = "#2471F8"
+LIGHT_BLUE = "#ABA0E5"
+INK = "#192C58"
+INK_2 = "#475978"
+GRID = "#E1EAF5"
 SURFACE = "#FFFFFF"
 OUTCOMES = ["Unchanged", "Changed", "Unavailable", "Baseline"]
-OUTCOME_COLORS = [TEAL, "#E39B2F", "#C9574B", "#8A99A8"]
+OUTCOME_COLORS = [BLUE, "#AD741C", "#A64040", "#8A99A8"]
 
 
 def styled(chart):
     """Shared chart chrome: quiet grid, readable labels, legend on top."""
     return (
-        chart.configure(background="transparent", font="Source Sans Pro, system-ui, sans-serif")
+        chart.configure(background="transparent", font="DM Sans, sans-serif")
         .configure_view(stroke=None)
         .configure_axis(
             labelColor=INK_2,
@@ -98,11 +99,8 @@ def feature_rows(cards):
 def dashboard():
     cards = library()
     st.html(
-        '<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Market intelligence</span></div>'
-    )
-    st.html(
         """<section class="sd-dashboard-heading">
-        <div class="sd-label">July 2026 research edition</div><h1>Competitive landscape</h1>
+        <div class="sd-label">July 2026 research edition</div><h1>Competitive <em>landscape</em></h1>
         <p>Compare product capabilities and review the evidence behind each assessment.</p>
         </section>"""
     )
@@ -188,7 +186,7 @@ def dashboard():
         supported["Label"] = supported.Supported.astype(str) + " supported"
         labels = (
             alt.Chart(supported)
-            .mark_text(align="left", dx=8, fontSize=12, fontWeight=600, color="#0B6F64")
+            .mark_text(align="left", dx=8, fontSize=12, fontWeight=600, color="#295397")
             .encode(y=y, x=alt.X("Total:Q", axis=None), text="Label:N")
         )
         chart = (bars + labels).properties(height=alt.Step(30))
@@ -234,7 +232,7 @@ def dashboard():
             )
             points = (
                 alt.Chart(frame)
-                .mark_circle(size=150, color=TEAL, opacity=0.85, stroke=SURFACE, strokeWidth=1.5)
+                .mark_circle(size=150, color=BLUE, opacity=0.85, stroke=SURFACE, strokeWidth=1.5)
                 .encode(x=x, y=yy, tooltip=["Company:N", "G2:Q", "Capterra:Q"])
             )
             # Name the products furthest from the pack.
@@ -320,7 +318,7 @@ def dashboard():
                     "Sample:N",
                     scale=alt.Scale(
                         domain=["5+ products assessed", "Fewer than 5 assessed"],
-                        range=[TEAL, "#9FD3CB"],
+                        range=[BLUE, LIGHT_BLUE],
                     ),
                 ),
                 tooltip=[
@@ -349,9 +347,6 @@ def dashboard():
 
 def monitor():
     init_monitor()
-    st.html(
-        '<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Product intelligence</span></div>'
-    )
     st.title("Live source monitor")
     st.caption(
         "Track selected text on product and pricing pages, or the published version of a vendor SDK. Each check keeps its source and timestamp."

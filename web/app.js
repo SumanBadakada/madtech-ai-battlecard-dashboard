@@ -18,7 +18,7 @@ let workspace,
   view = "list",
   timer,
   sequence = 0;
-const colors = ["#dcf1e4", "#efe4ff", "#ffead2", "#dfecff", "#ffe4e6"];
+const colors = ["#EBF3FB", "#DDE6F0", "#F0F5FB", "#E2F0D9", "#F2F2F2"];
 async function api(path, method = "GET", data) {
   const response = await fetch("/api/v1/" + path, {
     method,

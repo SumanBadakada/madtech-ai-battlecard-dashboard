@@ -1,16 +1,33 @@
+[server]
+enableStaticServing = true
+
 [theme]
 base = "light"
-primaryColor = "#326257"
-backgroundColor = "#F7F8FA"
-secondaryBackgroundColor = "#EDF1F3"
-textColor = "#172931"
-borderColor = "#D6DFE1"
+font = "DM Sans, sans-serif"
+primaryColor = "#245DDA"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF5FF"
+textColor = "#192C58"
+borderColor = "#D8E5F3"
+linkColor = "#245DDA"
 baseRadius = "medium"
 showWidgetBorder = true
 
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/fonts/dm-sans-latin-wght-normal.woff2"
+weight = "100 1000"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Playfair Display"
+url = "app/static/fonts/playfair-display-latin-wght-italic.woff2"
+weight = "400 900"
+style = "italic"
+
 [theme.sidebar]
-backgroundColor = "#10232D"
-secondaryBackgroundColor = "#213C47"
-textColor = "#E6F0F2"
-primaryColor = "#8EE5CD"
-borderColor = "#36515B"
+backgroundColor = "#F6F9FE"
+secondaryBackgroundColor = "#E4EEFD"
+textColor = "#192C58"
+primaryColor = "#245DDA"
+borderColor = "#D8E5F3"

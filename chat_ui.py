@@ -45,7 +45,6 @@ def evidence(sources, index, show_text):
 
 
 def chat():
-    st.html('<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Research chat</span></div>')
     st.title("Ask a question")
     st.caption(
         "Ask about pricing, capabilities, ratings, or the latest saved source checks. Follow up in the same conversation."

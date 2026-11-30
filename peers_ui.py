@@ -7,11 +7,11 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from intelligence_ui import INK, INK_2, SURFACE, TEAL, feature_rows, styled
+from intelligence_ui import INK, INK_2, SURFACE, BLUE, LIGHT_BLUE, feature_rows, styled
 from profiles import INDUSTRIES, TYPES, canonical_cards, company_table, profile, rank
 
 # Industry colours: first three slots of the validated categorical palette.
-INDUSTRY_COLORS = ["#2a78d6", "#eb6834", "#1baf7a"]
+INDUSTRY_COLORS = [BLUE, "#8650CD", "#CE923F"]
 CHIP = {
     "Supported": ("✓", "sup"),
     "Limited": ("!", "lim"),
@@ -20,11 +20,10 @@ CHIP = {
 }
 
 
-def header(title, blurb, label="Market intelligence"):
-    st.html(f'<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>{escape(label)}</span></div>')
+def header(title, accent, blurb):
     st.html(
         f"""<section class="sd-dashboard-heading"><div class="sd-label">July 2026 research edition</div>
-        <h1>{escape(title)}</h1><p>{escape(blurb)}</p></section>"""
+        <h1>{escape(title)} <em>{escape(accent)}</em></h1><p>{escape(blurb)}</p></section>"""
     )
 
 
@@ -118,7 +117,7 @@ def matrix_html(cards, capabilities):
 
 def peer_comparison():
     header(
-        "Peer comparison",
+        "Peer", "comparison",
         "Break out competitors by type, industry served, category and capability, then compare chosen peers side by side.",
     )
     cards = canonical_cards()
@@ -210,7 +209,7 @@ def rank_chart(top):
             color=alt.Color(
                 "Basis:N",
                 scale=alt.Scale(
-                    domain=["Capabilities + ratings", "Capabilities only"], range=[TEAL, "#9FD3CB"]
+                    domain=["Capabilities + ratings", "Capabilities only"], range=[BLUE, LIGHT_BLUE]
                 ),
             ),
             tooltip=[
@@ -236,7 +235,7 @@ def rank_chart(top):
 
 def rankings():
     header(
-        "Ratings & rankings",
+        "Ratings &", "rankings",
         "Rank competitors on documented capabilities and customer ratings, overall or within a peer group.",
     )
     table = company_table()

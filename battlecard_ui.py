@@ -269,10 +269,7 @@ def battlecards(gate, view):
     if view == "Find and add companies":
         company_search(cards, gate)
         return
-    heading, action = st.columns([3, 1], vertical_alignment="center")
-    heading.html(
-        '<div class="sd-heading">MADTECH.AI Battlecard Dashboard <span>Competitive intelligence</span></div>'
-    )
+    _, action = st.columns([3, 1], vertical_alignment="center")
     action.button(
         "Find a company",
         icon=":material/search:",
@@ -291,7 +288,7 @@ def battlecards(gate, view):
     added = card["origin"] == "Added company"
     st.html(
         f"""<section class="bc-cover"><div><div class="sd-label">Competitive battlecard</div>
-    <h1>{escape(name)} <span>vs</span> MADTECH.AI</h1>
+    <h1>{escape(name)} <span>vs</span> <em>MADTECH.AI</em></h1>
     <p>{escape(card["headline"] or card["overview"])}</p>{classification_chips(name)}</div>{positioning_map(card)}</section>"""
     )
     if added:

@@ -143,10 +143,6 @@ def new_research_form():
 
 
 
-def wordmark():
-    return '<i class="sd-mark" aria-hidden="true"><i></i><i></i><i></i></i>'
-
-
 def research_overview(run):
     criteria = run["criteria"]
     profiles = run["profiles"]
@@ -191,8 +187,8 @@ def main():
         st.session_state.card_selection = st.session_state.pop("open_company")
         st.session_state.workspace_view = "Battlecard library"
     with st.sidebar:
-        st.html(f'<div class="sd-brand">{wordmark()} MADTECH.AI Battlecard Dashboard</div>')
         view = st.radio("Workspace", ["Landscape dashboard", "Peer comparison", "Ratings & rankings", "Ask a question", "Battlecard library", "Live source monitor", "Find and add companies", "Workflow research"], key="workspace_view")
+    st.html('<header class="sd-masthead"><strong>MADTECH.AI</strong><span>Battlecard Dashboard</span></header>')
     if view == "Ask a question":
         chat()
         return
@@ -214,9 +210,7 @@ def main():
     gate()
     init_db()
     process_pending()
-    heading, action = st.columns([3, 1], vertical_alignment="center")
-    with heading:
-        st.html(f'<div class="sd-heading">{wordmark()} MADTECH.AI Battlecard Dashboard <span>Competitor research</span></div>')
+    _, action = st.columns([3, 1], vertical_alignment="center")
     with action:
         if st.button("New research", icon=":material/add:", type="primary", width="stretch"):
             new_research_form()

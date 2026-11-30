@@ -1,12 +1,26 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/app/static/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/app/static/fonts/playfair-display-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
 :root {
-  --ink: #142b33;
-  --muted: #51696e;
-  --line: #d5dfdc;
-  --teal: #007664;
-  --soft: #e4f2eb;
-  --paper: #f5f7f4;
+  --ink: #192C58;
+  --muted: #475978;
+  --line: #E1EAF5;
+  --accent: #2471F8;
+  --soft: #ECF5FF;
+  --paper: #F5F8FE;
   color: var(--ink);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: DM Sans, sans-serif;
   background: var(--paper);
 }
 * {
@@ -26,12 +40,12 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #00a48d;
+  outline: 3px solid #2471F8;
   outline-offset: 3px;
 }
 header {
   height: 68px;
-  background: #122e35;
+  background: linear-gradient(105deg, #284B90 40%, #101B32);
   color: white;
   display: flex;
   align-items: center;
@@ -46,38 +60,17 @@ header {
   font-size: 21px;
   letter-spacing: -0.8px;
 }
-.mark {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  transform: skew(-12deg);
-}
-.mark b {
-  width: 5px;
-  background: #92e6be;
-  border-radius: 1px;
-  height: 18px;
-}
-.mark b:nth-child(2) {
-  height: 28px;
-}
-.mark b:nth-child(3) {
-  height: 22px;
-}
-.mark b:nth-child(4) {
-  height: 12px;
-}
 .workspace {
-  border-left: 1px solid #506065;
+  border-left: 1px solid #526A89;
   padding-left: 20px;
   font-size: 13px;
-  color: #c9d9d6;
+  color: #E1EAF5;
 }
 .quiet {
   margin-left: auto;
   background: transparent;
   color: white;
-  border: 1px solid #526b6d;
+  border: 1px solid #526A89;
   padding: 8px 13px;
   border-radius: 7px;
   font-size: 13px;
@@ -93,7 +86,7 @@ small,
 th,
 .mono,
 .index {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
 .crumb {
   font-size: 11px;
@@ -101,7 +94,7 @@ th,
 }
 .crumb span {
   padding: 0 8px;
-  color: #859692;
+  color: #475978;
 }
 .intro,
 .panel-head,
@@ -122,7 +115,8 @@ p {
 }
 h1 {
   font-size: clamp(32px, 4vw, 48px);
-  letter-spacing: -2.4px;
+  letter-spacing: -.035em;
+  color: #2471F8;
   line-height: 1.13;
 }
 .intro p,
@@ -134,21 +128,21 @@ h1 {
 }
 .primary {
   border: 0;
-  background: var(--teal);
+  background: linear-gradient(100deg, #A327CF, #364DF5);
   color: #fff;
-  border-radius: 7px;
+  border-radius: 12px;
   padding: 12px 18px;
   font-weight: 650;
   white-space: nowrap;
 }
 .primary:hover {
-  background: #005e51;
+  filter: brightness(.91);
 }
 .brief {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #163e40;
+  background: #274A8D;
   color: #fff;
   border-radius: 12px;
   padding: 25px 28px;
@@ -165,14 +159,14 @@ h1 {
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 1.4px;
-  color: #a6d7c7;
+  color: #A9D7FA;
   font-weight: 700;
 }
 .beacon {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #83e9af;
+  background: #A9D7FA;
 }
 .brief h2 {
   font-size: 27px;
@@ -185,12 +179,12 @@ h1 {
   gap: 7px;
 }
 .chip {
-  border: 1px solid #547577;
+  border: 1px solid #526A89;
   border-radius: 5px;
   padding: 5px 9px;
-  color: #e3f1ea;
+  color: #ECF5FF;
   font-size: 12px;
-  background: #244c4b;
+  background: #274A8D;
 }
 .radar {
   position: absolute;
@@ -203,17 +197,17 @@ h1 {
     repeating-radial-gradient(
       circle at 65% 60%,
       transparent 0 19px,
-      #80bca249 20px,
+      #80ADDC49 20px,
       transparent 21px 37px
     ),
-    linear-gradient(90deg, transparent, #2c5b50);
+    linear-gradient(90deg, transparent, #274A8D);
   opacity: 0.9;
 }
 .radar:before,
 .radar:after {
   content: "";
   position: absolute;
-  background: #a2cab740;
+  background: #BBC7D940;
 }
 .radar:before {
   top: 60%;
@@ -232,8 +226,8 @@ h1 {
   height: 7px;
   width: 7px;
   border-radius: 50%;
-  background: #94e1b7;
-  box-shadow: 0 0 0 4px #aedfb42a;
+  background: #A9D7FA;
+  box-shadow: 0 0 0 4px #A9D7FA2A;
   top: 34%;
   left: 56%;
 }
@@ -305,8 +299,8 @@ dialog h2 {
 }
 .switch [aria-pressed="true"] {
   background: white;
-  color: var(--teal);
-  box-shadow: 0 1px 4px #14362b25;
+  color: var(--accent);
+  box-shadow: 0 1px 4px #192C5825;
   font-weight: 650;
 }
 .scroll {
@@ -323,23 +317,23 @@ th {
   letter-spacing: 0.7px;
   text-transform: uppercase;
   color: var(--muted);
-  background: #f7f9f6;
+  background: #F5F8FE;
   padding: 11px 17px;
   border-block: 1px solid var(--line);
 }
 td {
   padding: 15px 17px;
-  border-bottom: 1px solid #e6ece7;
+  border-bottom: 1px solid #E1EAF5;
 }
 tbody tr:last-child td {
   border-bottom: 0;
 }
 tbody tr:hover {
-  background: #f8fbf9;
+  background: #F5F8FE;
 }
 .index {
   font-size: 12px;
-  color: #657b79;
+  color: #475978;
 }
 .vendor {
   display: flex;
@@ -356,8 +350,8 @@ tbody tr:hover {
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: var(--avatar, #e2ecff);
-  color: #293c42;
+  background: var(--avatar, #ECF5FF);
+  color: #192C58;
   font-size: 14px;
   font-weight: 750;
 }
@@ -376,10 +370,10 @@ tbody tr:hover {
   width: 14px;
   height: 7px;
   border-radius: 2px;
-  background: #e2e8e4;
+  background: #E1EAF5;
 }
 .meter .hit {
-  background: #389b7a;
+  background: #2471F8;
 }
 .mono {
   font-size: 12px;
@@ -387,14 +381,14 @@ tbody tr:hover {
 .action {
   background: transparent;
   border: 0;
-  color: var(--teal);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 650;
   padding: 6px;
 }
 .pill {
   background: var(--soft);
-  color: #11634e;
+  color: #295397;
   border-radius: 5px;
   padding: 4px 7px;
   font-size: 12px;
@@ -421,7 +415,7 @@ dialog {
   max-height: 84vh;
 }
 dialog::backdrop {
-  background: #112d3560;
+  background: #192C5860;
 }
 .modal-head {
   margin-bottom: 18px;
@@ -451,14 +445,14 @@ dialog p {
 blockquote {
   margin: 12px 0;
   padding: 8px 14px;
-  border-left: 3px solid #58ab8a;
+  border-left: 3px solid #2471F8;
   font-size: 14px;
   line-height: 1.6;
   background: var(--paper);
   overflow-wrap: anywhere;
 }
 a {
-  color: var(--teal);
+  color: var(--accent);
 }
 .row {
   display: flex;
@@ -475,7 +469,7 @@ label {
 }
 .field {
   width: 100%;
-  border: 1px solid #9aafaa;
+  border: 1px solid #D8E5F3;
   border-radius: 6px;
   padding: 10px;
   margin: 7px 0 18px;
@@ -484,7 +478,7 @@ label {
   padding: 7px 0;
 }
 .option input {
-  accent-color: var(--teal);
+  accent-color: var(--accent);
   margin-right: 8px;
 }
 fieldset {
@@ -570,3 +564,6 @@ fieldset {
 .brief h2 {
   overflow-wrap: anywhere;
 }
+
+.brand strong { font-weight: 900; font-style: italic; }
+h1 em { font: italic 550 1em/1.1 "Playfair Display", Georgia, serif; color: #192C58; }
