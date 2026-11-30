@@ -101,7 +101,7 @@ def now():
 
 
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "SignalDesk-Research/1"})
+    request = Request(url, headers={"User-Agent": "MADTECH-AI-Battlecard-Dashboard-Research/1"})
     for attempt in range(2):
         try:
             with urlopen(request, timeout=8) as response:

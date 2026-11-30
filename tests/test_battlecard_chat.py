@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from battlecards import supplied
-from desk_chat import answer
+from battlecard_chat import answer
 
 
 class ChatTest(unittest.TestCase):
@@ -30,10 +30,10 @@ class ChatTest(unittest.TestCase):
         self.assertFalse(answer("Does Tableau sell bicycles?", supplied())["sources"])
 
     def test_live_answer_uses_monitor_timestamp(self):
-        with patch("desk_chat.init_monitor"), patch(
-            "desk_chat.history", return_value=[]
+        with patch("battlecard_chat.init_monitor"), patch(
+            "battlecard_chat.history", return_value=[]
         ), patch(
-            "desk_chat.last_success", return_value={"summary": "SDK · 1.0", "ts": 1000}
+            "battlecard_chat.last_success", return_value={"summary": "SDK · 1.0", "ts": 1000}
         ):
             reply = answer("Latest Fivetran version?", supplied())
         source = reply["sources"][0]

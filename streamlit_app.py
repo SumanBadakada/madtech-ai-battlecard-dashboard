@@ -6,7 +6,6 @@ inline instead of through the FastAPI background worker.
 
 import hmac
 import json
-import os
 import re
 from datetime import datetime
 from html import escape
@@ -14,7 +13,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from chat_ui import chat
+from chat_ui import chat, streamlit_setting
 from intelligence_ui import dashboard, monitor
 from battlecard_ui import battlecards
 from app import DATA, SCENARIO, database, enqueue, fingerprint, research
@@ -33,15 +32,8 @@ PATTERNS = {
 }
 
 
-def secret_password():
-    try:
-        return st.secrets.get("SIGNAL_PASSWORD") or os.environ.get("SIGNAL_PASSWORD")
-    except Exception:
-        return os.environ.get("SIGNAL_PASSWORD")
-
-
 def gate():
-    password = secret_password()
+    password = streamlit_setting("PASSWORD")
     if not password or st.session_state.get("authed"):
         return
     st.title("MADTECH.AI Battlecard Dashboard")

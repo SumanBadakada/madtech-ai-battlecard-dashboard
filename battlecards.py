@@ -77,7 +77,7 @@ def valid_link(value):
 
 def read_json(url, limit):
     with urlopen(
-        Request(url, headers={"User-Agent": "SignalDesk/1.0 (company research)"}),
+        Request(url, headers={"User-Agent": "MADTECH-AI-Battlecard-Dashboard/1.0 (company research)"}),
         timeout=8,
     ) as response:
         raw = response.read(limit + 1)

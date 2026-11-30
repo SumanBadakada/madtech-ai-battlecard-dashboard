@@ -1,17 +1,16 @@
-import os
-
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
 from battlecards import library, valid_link
-from desk_chat import EXAMPLES, answer, synthesize
+from app import setting
+from battlecard_chat import EXAMPLES, answer, synthesize
 
 
-def setting(name):
+def streamlit_setting(key):
     try:
-        return st.secrets.get(name) or os.environ.get(name)
+        return setting(key, st.secrets)
     except StreamlitSecretNotFoundError:
-        return os.environ.get(name)
+        return setting(key)
 
 
 def render_turn(turn, index):
@@ -55,7 +54,7 @@ def chat():
     if turns and st.button("New conversation", icon=":material/add:"):
         st.session_state.research_chat = []
         st.rerun()
-    api_key = setting("SIGNAL_CHAT_API_KEY")
+    api_key = streamlit_setting("CHAT_API_KEY")
     generate = False
     if api_key:
         generate = st.toggle(
@@ -82,7 +81,7 @@ def chat():
                     response["sources"],
                     [t["question"] for t in turns],
                     api_key,
-                    setting("SIGNAL_CHAT_MODEL") or "gpt-4o-mini",
+                    streamlit_setting("CHAT_MODEL") or "gpt-4o-mini",
                 )
                 response["generated"] = True
             except (OSError, ValueError, KeyError, IndexError, TypeError):

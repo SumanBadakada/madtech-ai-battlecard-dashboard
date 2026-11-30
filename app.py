@@ -18,7 +18,18 @@ from pydantic import BaseModel, Field, field_validator
 from research import DEFAULT, DIRECTORY, LABELS, discover, fetch, now, verify
 
 ROOT = Path(__file__).resolve().parent
-DATA = Path(os.environ.get("SIGNAL_DATA", ROOT / ".signal-data"))
+def setting(key, secrets=None):
+    # Deployed instances may still use the original configuration names.
+    for name in (f"MADTECH_{key}", f"SIGNAL_{key}"):
+        value = (secrets.get(name) if secrets is not None else None) or os.environ.get(name)
+        if value:
+            return value
+    return None
+
+
+legacy_data = ROOT / ".signal-data"
+DATA = Path(setting("DATA") or (legacy_data if legacy_data.is_dir() else ROOT / ".madtech-data"))
+
 SCENARIO = "Agency reporting pipeline"
 log = logging.getLogger("uvicorn.error")
 
@@ -159,7 +170,7 @@ app = FastAPI(title="MADTECH.AI Battlecard Dashboard", version="1", lifespan=lif
 
 @app.middleware("http")
 async def protect_shared_workspace(request: Request, call_next):
-    password = os.environ.get("SIGNAL_PASSWORD")
+    password = setting("PASSWORD")
     if password and request.url.path != "/healthz":
         scheme, _, credentials = request.headers.get("Authorization", "").partition(" ")
         expected = base64.b64encode(f"analyst:{password}".encode())

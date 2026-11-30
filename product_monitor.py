@@ -64,7 +64,7 @@ class VisibleText(HTMLParser):
 def observe(feed):
     req = Request(
         feed["url"],
-        headers={"User-Agent": "SignalDesk/1.0 (public product source monitor)"},
+        headers={"User-Agent": "MADTECH-AI-Battlecard-Dashboard/1.0 (public product source monitor)"},
     )
     with urlopen(req, timeout=7) as response:
         raw = response.read(4_000_001)

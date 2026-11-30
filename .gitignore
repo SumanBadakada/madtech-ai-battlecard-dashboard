@@ -1,4 +1,5 @@
 .venv/
 .signal-data/
+.madtech-data/
 __pycache__/
 .streamlit/secrets.toml
