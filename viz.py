@@ -39,25 +39,44 @@ def legend(items):
     ) + "</div>"
 
 
+def _tip_card(title, colour, items, limit=14):
+    """Tooltip body: a heading line and an optional bulleted list."""
+    shown = items[:limit]
+    more = f'<li class="more">+{len(items) - limit} more</li>' if len(items) > limit else ""
+    lst = (
+        "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in shown) + more + "</ul>" if items else ""
+    )
+    return f'<b><i style="background:{colour}"></i>{escape(title)}</b>{lst}'
+
+
 def segmented_rows(rows, keys, colors, scale_max, value_label="", right=None):
     """Horizontal segmented bars, one row per item.
 
-    rows: dicts with "label", "counts" {key: n}, optional "sub" and "right".
+    rows: dicts with "label", "counts" {key: n}, optional "sub", "right" and
+    "details" {key: [names]} listed in each segment's hover card.
     """
     scale_max = max(scale_max, 1)
     out = []
     for r in rows:
         total = sum(r["counts"].get(k, 0) for k in keys)
         segs = []
+        start = 0.0
         for k in keys:
             n = r["counts"].get(k, 0)
             if not n:
                 continue
             share = n / total if total else 0
-            tip = f"{r['label']} · {k}: {n} {value_label}".strip() + f" ({share:.0%})"
+            width = 100 * n / scale_max
+            centre = start + width / 2
+            # Keep the hover card inside the chart near either edge.
+            align = "l" if centre < 30 else "r" if centre > 70 else "c"
+            start += width
+            title = f"{r['label']} · {k}: {n} {value_label}".strip() + f" ({share:.0%})"
+            card = _tip_card(title, colors[k], list(r.get("details", {}).get(k, [])))
             segs.append(
-                f'<span class="vz-seg" style="width:{100 * n / scale_max:.3f}%;background:{colors[k]}" '
-                f'data-tip="{_tip(tip)}"></span>'
+                f'<span class="vz-seg" tabindex="0" aria-label="{_tip(title)}" '
+                f'style="width:{width:.3f}%;background:{colors[k]}">'
+                f'<span class="vz-tip {align}" role="tooltip">{card}</span></span>'
             )
         sub = f'<small>{escape(r["sub"])}</small>' if r.get("sub") else ""
         side = r.get("right", right(r) if right else "")

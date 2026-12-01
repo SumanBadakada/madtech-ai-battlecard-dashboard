@@ -207,3 +207,19 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
   .vz-row { grid-template-columns:7rem 1fr 4.5rem; gap:.5rem; }
   .vz-label { text-align:left; }
 }
+
+/* Segment hover cards: heading plus the list behind the count */
+.vz-tip { display:none; position:absolute; z-index:30; bottom:calc(100% + 10px); width:max-content; max-width:min(340px,80vw);
+  background:#0F1F44; color:#fff; border-radius:10px; padding:.6rem .75rem .65rem; text-align:left;
+  box-shadow:0 14px 30px -10px rgba(11,27,77,.55); pointer-events:none; font-size:.78rem; line-height:1.4; transform:none; }
+.vz-tip.c { left:50%; transform:translateX(-50%); }
+.vz-tip.l { left:0; }
+.vz-tip.r { right:0; }
+.vz-tip b { display:flex; align-items:center; gap:.45rem; font-weight:650; white-space:nowrap; }
+.vz-tip b i { width:9px; height:9px; border-radius:3px; flex:none; }
+.vz-tip ul { margin:.45rem 0 0; padding:.45rem 0 0 1rem; border-top:1px solid rgba(255,255,255,.14); }
+.vz-tip li { margin:.12rem 0; color:#DCE5FA; white-space:normal; }
+.vz-tip li.more { list-style:none; margin-left:-1rem; color:#9FB2D9; font-style:italic; }
+.vz-seg:hover .vz-tip, .vz-seg:focus .vz-tip { display:block; }
+.vz-seg:hover, .vz-seg:focus { z-index:25; outline:none; }
+.vz-seg:hover { transform:none; filter:brightness(1.08) saturate(1.1); box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(36,113,248,.35); }

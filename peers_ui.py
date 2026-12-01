@@ -54,8 +54,18 @@ def landscape_chart(view):
     data = view.groupby(["Type", "Industry"]).size().unstack(fill_value=0)
     data = data.reindex(columns=INDUSTRIES, fill_value=0)
     order = [t for t in TYPES if t in data.index] + sorted(set(data.index) - set(TYPES))
+    names = (
+        view.groupby(["Type", "Industry"])["Company"]
+        .apply(lambda s: sorted(s, key=str.casefold))
+        .to_dict()
+    )
     rows = [
-        {"label": t, "counts": data.loc[t].to_dict(), "right": f"<b>{int(data.loc[t].sum())}</b>"}
+        {
+            "label": t,
+            "counts": data.loc[t].to_dict(),
+            "details": {i: names.get((t, i), []) for i in INDUSTRIES},
+            "right": f"<b>{int(data.loc[t].sum())}</b>",
+        }
         for t in order
     ]
     return legend([(i, INDUSTRY_COLORS[i]) for i in INDUSTRIES]) + segmented_rows(

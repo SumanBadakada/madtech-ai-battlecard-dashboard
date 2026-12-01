@@ -10,7 +10,7 @@ import re
 import time
 from urllib.error import HTTPError
 
-from battlecards import directory_entries, identity, supplied, valid_link
+from battlecards import directory_entries, excluded, identity, supplied, valid_link
 from product_monitor import feeds, observe
 
 PROVIDERS = ("Integration directory", "YC directory")
@@ -59,7 +59,8 @@ def scan(previous):
 
     candidates = {identity(r["name"]): r.copy() for r in previous.get("candidates", [])}
     directories = {}
-    known = supplied()
+    # Excluded companies count as known so the scan never re-proposes them.
+    known = set(supplied()) | excluded()
     for provider in PROVIDERS:
         try:
             entries = directory_entries(provider)

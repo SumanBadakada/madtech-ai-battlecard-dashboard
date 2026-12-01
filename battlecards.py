@@ -1,5 +1,6 @@
 """Battlecard storage and public company directory lookup."""
 
+import csv
 import json
 import sqlite3
 from functools import cache, lru_cache
@@ -18,9 +19,20 @@ def identity(name):
 
 
 @lru_cache(maxsize=1)
+def excluded():
+    """Companies removed from the competitive set (data/excluded_companies.csv)."""
+    path = Path(__file__).parent / "data" / "excluded_companies.csv"
+    if not path.exists():
+        return frozenset()
+    with path.open(newline="") as f:
+        return frozenset(identity(r["company"]) for r in csv.DictReader(f) if r.get("company"))
+
+
+@lru_cache(maxsize=1)
 def supplied():
     path = Path(__file__).parent / "data" / "battlecards.json"
-    return {identity(c["name"]): c for c in json.loads(path.read_text())}
+    cards = {identity(c["name"]): c for c in json.loads(path.read_text())}
+    return {k: c for k, c in cards.items() if k not in excluded()}
 
 
 def library():

@@ -139,7 +139,7 @@ def dashboard():
         st.html(
             card_head(
                 "How products compare",
-                "Top 12 products by supported capabilities. Each bar splits the product's assessments by status. Hover a segment for detail.",
+                "Top 12 products by supported capabilities. Hover or tap a segment to see exactly which capabilities are supported, limited, unavailable or unverified.",
             )
         )
         counts = (
@@ -149,6 +149,12 @@ def dashboard():
             .reindex(columns=STATES, fill_value=0)
         )
         top = counts.sort_values(["Supported", "Limited"], ascending=False, kind="stable").head(12)
+        # Which capabilities sit behind each count, for the hover cards.
+        named = (
+            selected.groupby(["Company", "Status"])["Capability"]
+            .apply(lambda s: sorted(set(s), key=str.casefold))
+            .to_dict()
+        )
         st.html(legend([(s, STATUS_COLORS[s]) for s in STATES]))
         st.html(
             segmented_rows(
@@ -156,6 +162,7 @@ def dashboard():
                     {
                         "label": name,
                         "counts": row.to_dict(),
+                        "details": {s: named.get((name, s), []) for s in STATES},
                         "right": pill(f"{int(row['Supported'])} supported"),
                     }
                     for name, row in top.iterrows()
