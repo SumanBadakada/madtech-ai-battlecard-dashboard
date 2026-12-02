@@ -217,13 +217,14 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
 
 /* Keep Streamlit's native overflow menu and drawer at smaller widths. */
 :root {
-  --mt-header-height: clamp(5rem, 6vw, 5.75rem);
+  --mt-header-height: clamp(5rem, 5.8vw, 5.6rem);
   --mt-nav-size: clamp(1.05rem, 1.3vw, 1.25rem);
 }
 [data-testid="stHeader"] {
   height: var(--mt-header-height);
-  background: linear-gradient(110deg, #274C92 50%, #0C172C) !important;
-  box-shadow: 0 5px 16px -10px rgba(12,23,44,.5);
+  background: linear-gradient(105deg, #294C92 0%, #223F7A 48%, #122344 100%) !important;
+  border-bottom: 1px solid #436199;
+  box-shadow: 0 3px 12px rgba(17,37,72,.10);
 }
 [data-testid="stToolbar"] {
   height: 100%;
@@ -231,12 +232,12 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
   align-items: center;
 }
 [data-testid="stToolbar"] [data-testid="stHeaderLogo"] {
-  height: clamp(3rem, 4vw, 3.5rem);
+  height: clamp(3.25rem, 4.1vw, 3.9rem);
   width: auto;
   max-width: none;
   display: block;
 }
-[data-testid="stToolbar"] .rc-overflow { align-items: center; justify-content: flex-end; }
+[data-testid="stToolbar"] .rc-overflow { align-items: center; justify-content: center; }
 /* The native actions wrapper reserves 200px even when it contains just a menu. */
 [data-testid="stToolbar"] > div > div:has([data-testid="stMainMenu"]) { min-width: 0; }
 [data-testid="stTopNavLink"], [data-testid="stTopNavSection"] {
@@ -256,10 +257,11 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
 }
 [data-testid="stTopNavLink"][aria-current="page"],
 .rc-overflow-item:has([data-testid="stTopNavDropdownLink"][aria-current="page"]) > [aria-haspopup] > [data-testid="stTopNavSection"] {
-  box-shadow: inset 0 -3px #FFD392;
+  background: rgba(255,255,255,.12);
+  box-shadow: inset 0 -2px #FFD392;
 }
 [data-testid="stHeader"] :focus-visible { outline: 2px solid #FFD392; outline-offset: 2px; }
-[data-testid="stTopNavPopover"] { border-radius: 12px; box-shadow: 0 18px 40px -14px rgba(12,23,44,.45); }
+[data-testid="stTopNavPopover"] { padding: .35rem; border: 1px solid #D8E5F3; border-radius: 12px; box-shadow: 0 12px 32px -10px rgba(12,23,44,.28); }
 [data-testid="stTopNavDropdownLink"] { color:#192C58; border-radius:.45rem; }
 [data-testid="stTopNavDropdownLink"]:hover { background:#EDF5FF; }
 [data-testid="stToolbar"] button,
@@ -272,5 +274,5 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
 @media (max-width: 640px) {
   :root { --mt-header-height: 4.5rem; }
   [data-testid="stToolbar"] { padding-inline: 0; }
-  [data-testid="stToolbar"] [data-testid="stHeaderLogo"] { height: 2.75rem; }
+  [data-testid="stToolbar"] [data-testid="stHeaderLogo"] { height: clamp(2.25rem, 10.5vw, 3rem); }
 }

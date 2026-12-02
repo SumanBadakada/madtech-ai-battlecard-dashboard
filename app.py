@@ -277,5 +277,5 @@ def review(rid: str, edit: Review):
     return {"decision": edit.decision}
 
 
-app.mount("/app/static/fonts", StaticFiles(directory=ROOT / "static" / "fonts"), name="fonts")
+app.mount("/app/static", StaticFiles(directory=ROOT / "static"), name="app-static")
 app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="site")
