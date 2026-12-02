@@ -179,36 +179,8 @@ def research_overview(run):
     st.html(f'<div class="sd-summary">{cards}</div>')
 
 
-def main():
-    st.html(Path(__file__).with_name("streamlit_ui.css"))
-    if st.session_state.pop("goto_discovery", False):
-        st.session_state.workspace_view = "Find and add companies"
-    if st.session_state.pop("goto_monitor",False):
-        st.session_state.workspace_view="Live source monitor"
-    if "open_company" in st.session_state:
-        st.session_state.card_selection = st.session_state.pop("open_company")
-        st.session_state.workspace_view = "Battlecard library"
-    with st.sidebar:
-        view = st.radio("Workspace", ["Landscape dashboard", "Peer comparison", "Ratings & rankings", "Ask a question", "Battlecard library", "Live source monitor", "Find and add companies", "Workflow research"], key="workspace_view")
-    st.html('<header class="sd-masthead"><strong>MADTECH.AI</strong><span>Battlecard Dashboard</span></header>')
-    if view == "Ask a question":
-        chat()
-        return
-    if view == "Landscape dashboard":
-        dashboard()
-        return
-    if view == "Peer comparison":
-        peer_comparison()
-        return
-    if view == "Ratings & rankings":
-        rankings()
-        return
-    if view == "Live source monitor":
-        monitor()
-        return
-    if view != "Workflow research":
-        battlecards(gate, view)
-        return
+def workflow_research():
+    """Original workflow research view (formerly the end of main)."""
     gate()
     init_db()
     process_pending()
@@ -233,7 +205,7 @@ def main():
         for r in runs
     }
     default = ids.index(st.session_state["selected"]) if st.session_state.get("selected") in ids else 0
-    rid = st.sidebar.radio("Research history", ids, index=default, format_func=names.get)
+    rid = st.selectbox("Research history", ids, index=default, format_func=names.get)
     st.session_state.selected = rid
 
     run = load_run(rid)
@@ -298,6 +270,43 @@ def main():
                     if choice != fact["review"]:
                         save_review(p["name"], k, fact, choice)
                         st.rerun()
+
+
+# Top navigation, grouped like the madtech.ai header menus.
+PAGES = {
+    "landscape": st.Page(dashboard, title="Landscape", icon=":material/dashboard:", url_path="landscape", default=True),
+    "peers": st.Page(peer_comparison, title="Peer comparison", icon=":material/compare_arrows:", url_path="peer-comparison"),
+    "rankings": st.Page(rankings, title="Ratings & rankings", icon=":material/leaderboard:", url_path="rankings"),
+    "library": st.Page(lambda: battlecards(gate, "Battlecard library"), title="Battlecard library", icon=":material/style:", url_path="battlecards"),
+    "chat": st.Page(chat, title="Ask MADi", icon=":material/forum:", url_path="ask"),
+    "discover": st.Page(lambda: battlecards(gate, "Find and add companies"), title="Find and add companies", icon=":material/person_search:", url_path="find-companies"),
+    "monitor": st.Page(monitor, title="Live source monitor", icon=":material/monitoring:", url_path="monitor"),
+    "workflow": st.Page(workflow_research, title="Workflow research", icon=":material/science:", url_path="workflow-research"),
+}
+
+
+def main():
+    st.html(Path(__file__).with_name("streamlit_ui.css"))
+    st.logo(str(Path(__file__).with_name("static") / "madtech-wordmark.svg"), size="large")
+    nav = st.navigation(
+        {
+            "": [PAGES["landscape"]],
+            "Compare": [PAGES["peers"], PAGES["rankings"]],
+            "Battlecards": [PAGES["library"], PAGES["chat"], PAGES["discover"]],
+            "Research": [PAGES["monitor"], PAGES["workflow"]],
+        },
+        position="top",
+    )
+    # In-app jumps (Open battlecard, Open live monitor, ...) set a flag and rerun.
+    if st.session_state.pop("goto_discovery", False):
+        st.switch_page(PAGES["discover"])
+    if st.session_state.pop("goto_monitor", False):
+        st.switch_page(PAGES["monitor"])
+    if "open_company" in st.session_state:
+        st.session_state.card_selection = st.session_state.pop("open_company")
+        if nav is not PAGES["library"]:
+            st.switch_page(PAGES["library"])
+    nav.run()
 
 
 main()

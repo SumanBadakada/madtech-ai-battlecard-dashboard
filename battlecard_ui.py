@@ -248,7 +248,7 @@ def company_search(cards, gate):
 
 
 def open_search():
-    st.session_state.workspace_view = "Find and add companies"
+    st.session_state.goto_discovery = True
 
 
 def positioning_map(card):

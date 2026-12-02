@@ -223,3 +223,44 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
 .vz-seg:hover .vz-tip, .vz-seg:focus .vz-tip { display:block; }
 .vz-seg:hover, .vz-seg:focus { z-index:25; outline:none; }
 .vz-seg:hover { transform:none; filter:brightness(1.08) saturate(1.1); box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(36,113,248,.35); }
+
+/* ===== Top navigation bar styled like the madtech.ai header ===== */
+[data-testid="stHeader"] {
+  height:70px; background:linear-gradient(117deg,#274C92 60%,#0C172C 100%) !important;
+  box-shadow:0 6px 18px -10px rgba(12,23,44,.55);
+}
+[data-testid="stToolbar"] { height:70px; padding:0 clamp(.75rem,2.4vw,2.2rem); align-items:center; }
+[data-testid="stHeaderLogo"] { height:34px !important; max-width:none !important; width:auto !important; margin-right:1.4rem; }
+/* Top-level links and dropdown triggers */
+[data-testid="stTopNavLink"], [data-testid="stTopNavSection"] {
+  color:#fff !important; font-size:1rem !important; font-weight:500 !important; padding:.4rem .8rem !important;
+  border-radius:8px; background:transparent !important; height:auto !important;
+}
+[data-testid="stTopNavLink"] *, [data-testid="stTopNavSection"] * { color:#fff !important; }
+[data-testid="stTopNavLink"] [data-testid="stIconMaterial"] { display:none; }
+[data-testid="stTopNavLink"]:hover, [data-testid="stTopNavSection"]:hover { background:rgba(255,255,255,.12) !important; }
+/* Active page: peach underline, like the site's accent colour */
+[data-testid="stTopNavLink"][aria-current="page"], [data-testid="stTopNavLinkContainer"]:has([aria-current="page"]) > [data-testid="stTopNavLink"],
+[data-testid="stTopNavSection"]:has([aria-current="page"]) {
+  box-shadow:inset 0 -3px 0 #FFD392; border-radius:8px 8px 2px 2px;
+}
+/* Dropdown panels */
+[data-testid="stTopNavPopover"] { border-radius:12px !important; box-shadow:0 18px 40px -14px rgba(12,23,44,.45) !important; padding:.35rem !important; }
+[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"] { color:#192C58 !important; border-radius:8px; padding:.5rem .7rem !important; font-weight:500; }
+[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"] * { color:#192C58 !important; }
+[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"] [data-testid="stIconMaterial"] { color:#2471F8 !important; }
+[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"]:hover { background:#EDF5FF !important; }
+/* Toolbar buttons (menu, deploy) on the dark bar */
+[data-testid="stToolbarActions"] button, [data-testid="stMainMenu"] button { color:#fff !important; }
+[data-testid="stMainMenu"] svg { color:#fff; }
+/* Room for the taller bar; the old in-page masthead is no longer used */
+[data-testid="stMainBlockContainer"] { padding-top:6.2rem !important; }
+.sd-masthead { display:none; }
+/* Phones: Streamlit moves the menu into a drawer; keep its button visible */
+[data-testid="stExpandSidebarButton"], [data-testid="stExpandSidebarButton"] * { color:#fff !important; }
+[data-testid="stSidebarHeader"] { background:linear-gradient(117deg,#274C92 60%,#0C172C 100%); border-radius:0 0 12px 12px; }
+[data-testid="stSidebarCollapseButton"] * { color:#fff !important; }
+@media (max-width: 640px) {
+  [data-testid="stHeaderLogo"] { height:22px !important; margin-right:.4rem; }
+  [data-testid="stToolbar"] { padding:0 .6rem; }
+}
