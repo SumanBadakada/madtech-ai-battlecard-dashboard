@@ -7,7 +7,7 @@ import streamlit as st
 
 from market_ui import market_summary
 from battlecards import card_label, library
-from viz import STATUS_COLORS, bar_list, card_head, legend, pill, segmented_rows
+from viz import bar_list, card_head, product_comparison
 from product_monitor import (
     feeds,
     history,
@@ -107,62 +107,65 @@ def choose_battlecard():
 
 def dashboard(peers_page, chat_page):
     cards = library()
-    st.html(
-        """<section class="sd-dashboard-heading">
-        <div class="sd-label">July 2026 research edition</div><h1>Competitive <em>landscape</em></h1>
-        <p>Compare product capabilities and review the evidence behind each assessment.</p>
-        </section>"""
-    )
-    search, compare, chat = st.columns([3, 1.2, 1], vertical_alignment="bottom")
-    search.selectbox(
-        "Open a battlecard", sorted(cards, key=lambda k: card_label(cards, k).casefold()),
-        index=None, placeholder="Search by company name…",
-        format_func=lambda key: card_label(cards, key),
-        key="landscape_company", on_change=choose_battlecard,
-    )
-    compare.page_link(peers_page, label="Compare companies", icon=":material/compare_arrows:")
-    chat.page_link(chat_page, label="Ask MADi", icon=":material/forum:")
-    view = st.segmented_control(
-        "Landscape view", ["Competitor overview", "Market updates"],
-        default="Competitor overview", label_visibility="collapsed",
-    )
+    from profiles import INDUSTRIES, TYPES, canonical_cards, profile
+
+    with st.container(key="landscape_intro"):
+        title, actions = st.columns([1.25, 1], gap="large", vertical_alignment="center")
+        title.html(
+            """<section class="sd-dashboard-heading">
+            <div class="sd-label">July 2026 research edition</div><h1>Competitive <em>landscape</em></h1>
+            <p>Compare product capabilities and explore the evidence behind each assessment.</p>
+            </section>"""
+        )
+        with actions:
+            st.selectbox(
+                "Open a battlecard", sorted(cards, key=lambda k: card_label(cards, k).casefold()),
+                index=None, placeholder="Search by company name…",
+                format_func=lambda key: card_label(cards, key),
+                key="landscape_company", on_change=choose_battlecard,
+            )
+            with st.container(horizontal=True, key="landscape_links"):
+                st.page_link(peers_page, label="Compare companies", icon=":material/compare_arrows:")
+                st.page_link(chat_page, label="Ask MADi", icon=":material/forum:")
+
+    with st.container(horizontal=True, vertical_alignment="center", key="landscape_controls"):
+        view = st.segmented_control(
+            "Landscape view", ["Competitor overview", "Market updates"],
+            default="Competitor overview", label_visibility="collapsed",
+        )
+        if view != "Market updates":
+            active = sum(len(st.session_state.get(k, [])) for k in ("dash_type", "dash_industry", "dash_capability"))
+            filters = st.popover(f"Filters ({active})" if active else "Filters", icon=":material/tune:")
     if view == "Market updates":
         market_summary(cards)
         return
-    from profiles import INDUSTRIES, TYPES, canonical_cards, profile
 
-    canonical = canonical_cards(cards)
-    f1, f2, f3 = st.columns([1, 1, 2])
-    types = f1.multiselect("Type", TYPES, placeholder="All types", key="dash_type")
-    industries = f2.multiselect("Industry served", INDUSTRIES, placeholder="All industries", key="dash_industry")
-    canonical = [
-        c
-        for c in canonical
-        if (not types or profile(c["name"])["type"] in types)
-        and (not industries or profile(c["name"])["industry"] in industries)
-    ]
-    if not canonical:
-        st.info("No companies match these filters.")
-        return
-    records = pd.DataFrame(feature_rows(canonical))
-    choices = sorted(records["Capability"].unique())
-    selection = f3.multiselect(
-        "Capabilities to compare", choices, placeholder="All capabilities"
-    )
+    with filters:
+        types = st.multiselect("Type", TYPES, placeholder="All types", key="dash_type")
+        industries = st.multiselect("Industry served", INDUSTRIES, placeholder="All industries", key="dash_industry")
+        canonical = [
+            c for c in canonical_cards(cards)
+            if (not types or profile(c["name"])["type"] in types)
+            and (not industries or profile(c["name"])["industry"] in industries)
+        ]
+        records = pd.DataFrame(feature_rows(canonical), columns=["Company", "Capability", "Status", "MADTECH.AI"])
+        choices = sorted(records["Capability"].unique())
+        selection = st.multiselect("Capabilities to compare", choices, placeholder="All capabilities", key="dash_capability")
     selected = records[records["Capability"].isin(selection)] if selection else records
-    metrics = st.columns(3)
-    metrics[0].metric("Products in view", selected.Company.nunique())
-    metrics[1].metric("Capability assessments", f"{len(selected):,}")
-    metrics[2].metric(
-        "Unverified assessments", int((selected.Status == "Unverified").sum())
+    if selected.empty:
+        st.info("No products match this selection. Open Filters to adjust it.")
+        return
+    st.html(
+        '<dl class="landscape-metrics">'
+        + "".join(f'<div><dt>{label}</dt><dd>{value:,}</dd></div>' for label, value in (
+            ("Products in view", selected.Company.nunique()),
+            ("Capability assessments", len(selected)),
+            ("Unverified assessments", int((selected.Status == "Unverified").sum())),
+        ))
+        + '</dl>'
     )
-    with st.container(border=True):
-        st.html(
-            card_head(
-                "How products compare",
-                "Top 12 products by supported capabilities. Hover or tap a segment to see exactly which capabilities are supported, limited, unavailable or unverified.",
-            )
-        )
+    with st.container(border=True, key="landscape_comparison"):
+        st.html(card_head("How products compare", "Ranked by supported capabilities. Select a product to see its assessments."))
         counts = (
             selected.groupby(["Company", "Status"])
             .size()
@@ -170,30 +173,12 @@ def dashboard(peers_page, chat_page):
             .reindex(columns=STATES, fill_value=0)
         )
         top = counts.sort_values(["Supported", "Limited"], ascending=False, kind="stable").head(12)
-        # Which capabilities sit behind each count, for the hover cards.
         named = (
             selected.groupby(["Company", "Status"])["Capability"]
             .apply(lambda s: sorted(set(s), key=str.casefold))
             .to_dict()
         )
-        st.html(legend([(s, STATUS_COLORS[s]) for s in STATES]))
-        st.html(
-            segmented_rows(
-                [
-                    {
-                        "label": name,
-                        "counts": row.to_dict(),
-                        "details": {s: named.get((name, s), []) for s in STATES},
-                        "right": pill(f"{int(row['Supported'])} supported"),
-                    }
-                    for name, row in top.iterrows()
-                ],
-                STATES,
-                STATUS_COLORS,
-                int(top.sum(axis=1).max()),
-                "assessments",
-            )
-        )
+        st.html(product_comparison(top, named))
         with st.expander("View all products and counts"):
             st.dataframe(counts, width="stretch")
     analysis = st.segmented_control(

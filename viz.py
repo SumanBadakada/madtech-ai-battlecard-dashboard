@@ -12,13 +12,6 @@ NAVY = "#192C58"
 INK_2 = "#475978"
 GRID = "#E9EDF5"
 
-# Status colours, validated for colour-vision deficiency on white.
-STATUS_COLORS = {
-    "Supported": "#2471F8",
-    "Limited": "#EE9A1E",
-    "Unavailable": "#DC4A62",
-    "Unverified": "#D5DBE6",
-}
 # Industry colours, validated all-pairs.
 INDUSTRY_COLORS = {
     "General": "#2471F8",
@@ -109,8 +102,35 @@ def bar_list(rows, max_value=None, ranked=False):
     return f'<div class="vz-list{" ranked" if ranked else ""}">' + "".join(out) + "</div>"
 
 
-def pill(text, tone="blue"):
-    return f'<span class="vz-pill {tone}">{escape(text)}</span>'
+def product_comparison(counts, capabilities):
+    """Rank by the absolute supported count, with the full breakdown available per row."""
+    scale = max(int(counts["Supported"].max()), 1)
+    rows = []
+    for company, row in counts.iterrows():
+        supported = int(row["Supported"])
+        breakdown = []
+        for status, count in row.items():
+            names = capabilities.get((company, status), [])
+            items = "".join(f"<li>{escape(name)}</li>" for name in names)
+            breakdown.append(
+                f'<section><h4>{escape(status)} <b>{int(count)}</b></h4>'
+                + (f'<ul>{items}</ul>' if items else '') + '</section>'
+            )
+        rows.append(
+            '<details class="product-row"><summary>'
+            f'<span class="product-name">{escape(company)}</span>'
+            f'<span class="product-track" aria-hidden="true"><i style="width:{100 * supported / scale:.2f}%"></i></span>'
+            f'<span class="product-count">{supported}<span class="count-unit"> supported capabilities</span></span>'
+            '</summary><div class="product-breakdown">' + "".join(breakdown) + '</div></details>'
+        )
+    more = ""
+    if len(rows) > 6:
+        more = (f'<details class="product-more"><summary><span class="when-closed">Show {len(rows) - 6} more products</span>'
+                '<span class="when-open">Show fewer products</span></summary>'
+                + "".join(rows[6:]) + '</details>')
+    return ('<div class="product-chart"><div class="product-columns" aria-hidden="true">'
+            '<span>Product</span><span>Supported capabilities</span></div>'
+            + "".join(rows[:6]) + more + '</div>')
 
 
 def card_head(title, caption=""):
