@@ -49,6 +49,10 @@ def library():
     return cards
 
 
+def card_label(cards, key):
+    return cards[key]["name"] + (" · Analyst card" if key.startswith("analyst:") else "")
+
+
 def save_card(card, previous=None):
     key = identity(card["name"])
     body = json.dumps(card, ensure_ascii=False)

@@ -104,15 +104,48 @@ def matrix_html(cards, capabilities):
 def peer_comparison():
     header(
         "Peer", "comparison",
-        "Break out competitors by type, industry served, category and capability, then compare chosen peers side by side.",
+        "Choose companies to compare their capabilities alongside MADTECH.AI.",
     )
     cards = canonical_cards()
     every = sorted({r["Capability"] for r in feature_rows(cards)})
-    capabilities = st.multiselect(
-        "Capabilities to compare", every, placeholder="All capabilities", key="peer_caps"
-    )
-    table = company_table(cards, capabilities or None)
-    view = classification_filters(table, "peer")
+    focus = st.session_state.pop("compare_company", None)
+    if focus:
+        for key in ("peer_type", "peer_industry", "peer_category", "peer_caps"):
+            st.session_state.pop(key, None)
+    with st.expander("Filter companies and capabilities"):
+        capabilities = st.multiselect(
+            "Capabilities to compare", every, placeholder="All capabilities", key="peer_caps"
+        )
+        table = company_table(cards, capabilities or None)
+        view = classification_filters(table, "peer")
+
+    if view.empty:
+        st.info("No companies match these filters. Adjust the filters above to see more peers.")
+        return
+
+    with st.container(border=True):
+        st.html(card_head("Head-to-head"))
+        st.caption("Pick up to six peers. MADTECH.AI is always shown first.")
+        ranked = view.sort_values(["Capability score", "Supported"], ascending=False).Company.tolist()
+        previous = st.session_state.get("peer_picks", ranked[:4])
+        available = [name for name in previous if name in ranked]
+        if focus and focus in ranked:
+            available = [focus]
+        if st.session_state.get("peer_picks") != available:
+            st.session_state.peer_picks = available
+        picks = st.multiselect(
+            "Peers", ranked, max_selections=6, key="peer_picks", label_visibility="collapsed"
+        )
+        if picks:
+            by_name = {c["name"]: c for c in cards}
+            st.html(matrix_html([by_name[p] for p in picks], capabilities or every))
+            st.html(
+                '<div class="pc-legend">'
+                + "".join(f'<span class="pc-chip {c}">{i} {s}</span>' for s, (i, c) in CHIP.items())
+                + "</div>"
+            )
+        else:
+            st.info("Choose at least one peer to compare.")
 
     m = st.columns(4)
     m[0].metric("Companies in view", len(view))
@@ -121,10 +154,6 @@ def peer_comparison():
     m[2].metric("Avg. capability score", f"{score:.0%}" if pd.notna(score) else "—")
     rating = view[["G2", "Capterra"]].mean(axis=1).mean()
     m[3].metric("Avg. customer rating", f"{rating:.1f} / 5" if pd.notna(rating) else "—")
-
-    if view.empty:
-        st.info("No companies match these filters.")
-        return
 
     with st.container(border=True):
         st.html(card_head("Landscape by type and industry", "Companies in the current selection, split by the industry they serve. Hover a segment for detail."))
@@ -152,23 +181,6 @@ def peer_comparison():
             },
         )
 
-    with st.container(border=True):
-        st.html(card_head("Head-to-head"))
-        st.caption("Pick up to six peers. MADTECH.AI is always shown first.")
-        ranked = view.sort_values(["Capability score", "Supported"], ascending=False).Company.tolist()
-        picks = st.multiselect(
-            "Peers", ranked, default=ranked[:4], max_selections=6, key="peer_picks", label_visibility="collapsed"
-        )
-        if picks:
-            by_name = {c["name"]: c for c in cards}
-            st.html(matrix_html([by_name[p] for p in picks], capabilities or every))
-            st.html(
-                '<div class="pc-legend">'
-                + "".join(f'<span class="pc-chip {c}">{i} {s}</span>' for s, (i, c) in CHIP.items())
-                + "</div>"
-            )
-        else:
-            st.info("Choose at least one peer to compare.")
 
 
 def rank_chart(top):

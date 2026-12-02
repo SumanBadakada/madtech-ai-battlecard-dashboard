@@ -8,8 +8,10 @@ import streamlit as st
 from market_ui import discovery_queue
 from product_monitor import feeds
 from peers_ui import classification_chips
+from profiles import canonical_cards
 
 from battlecards import (
+    card_label,
     directory_entries,
     draft_from_directory,
     identity,
@@ -268,25 +270,17 @@ def positioning_map(card):
         <figcaption>{"".join(legend)}</figcaption></figure>"""
 
 
-def battlecards(gate, view):
+def battlecards(gate, view, peers_page=None):
     cards = library()
     if view == "Find and add companies":
         company_search(cards, gate)
         return
-    _, action = st.columns([3, 1], vertical_alignment="center")
-    action.button(
-        "Find a company",
-        icon=":material/search:",
-        on_click=open_search,
-        width="stretch",
+    search, action = st.columns([3, 1], vertical_alignment="bottom")
+    selected = search.selectbox(
+        "Company battlecard", sorted(cards, key=lambda k: card_label(cards, k).casefold()),
+        format_func=lambda k: card_label(cards, k), key="card_selection",
     )
-    selected = st.selectbox(
-        f"Battlecard library · {len(cards)} companies",
-        sorted(cards),
-        format_func=lambda k: cards[k]["name"]
-        + (" · Analyst card" if k.startswith("analyst:") else ""),
-        key="card_selection",
-    )
+    action.button("Find new companies", icon=":material/search:", on_click=open_search, width="stretch")
     card = cards[selected]
     name = card["name"]
     added = card["origin"] == "Added company"
@@ -302,6 +296,9 @@ def battlecards(gate, view):
         st.caption(
             f"Source: {card['source']} · Pricing, ratings and competitive claims reflect the supplied card."
         )
+    if card in canonical_cards(cards) and st.button("Compare this company", icon=":material/compare_arrows:"):
+        st.session_state.compare_company = name
+        st.switch_page(peers_page)
     overview, features, price, reviews, references = st.tabs(
         ["Brief", "Product", "Pricing", "Reviews", "Sources"]
     )

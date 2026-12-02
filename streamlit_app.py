@@ -274,10 +274,10 @@ def workflow_research():
 
 # Top navigation, grouped like the madtech.ai header menus.
 PAGES = {
-    "landscape": st.Page(dashboard, title="Landscape", icon=":material/dashboard:", url_path="landscape", default=True),
+    "landscape": st.Page(lambda: dashboard(PAGES["peers"], PAGES["chat"]), title="Landscape", icon=":material/dashboard:", url_path="landscape", default=True),
     "peers": st.Page(peer_comparison, title="Peer comparison", icon=":material/compare_arrows:", url_path="peer-comparison"),
     "rankings": st.Page(rankings, title="Ratings & rankings", icon=":material/leaderboard:", url_path="rankings"),
-    "library": st.Page(lambda: battlecards(gate, "Battlecard library"), title="Battlecard library", icon=":material/style:", url_path="battlecards"),
+    "library": st.Page(lambda: battlecards(gate, "Battlecard library", PAGES["peers"]), title="Battlecard library", icon=":material/style:", url_path="battlecards"),
     "chat": st.Page(chat, title="Ask MADi", icon=":material/forum:", url_path="ask"),
     "discover": st.Page(lambda: battlecards(gate, "Find and add companies"), title="Find and add companies", icon=":material/person_search:", url_path="find-companies"),
     "monitor": st.Page(monitor, title="Live source monitor", icon=":material/monitoring:", url_path="monitor"),

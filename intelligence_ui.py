@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from market_ui import market_summary
-from battlecards import library
+from battlecards import card_label, library
 from viz import STATUS_COLORS, bar_list, card_head, legend, pill, segmented_rows
 from product_monitor import (
     feeds,
@@ -99,7 +99,13 @@ def feature_rows(cards):
     ]
 
 
-def dashboard():
+def choose_battlecard():
+    key = st.session_state.get("landscape_company")
+    if key:
+        st.session_state.open_company = key
+
+
+def dashboard(peers_page, chat_page):
     cards = library()
     st.html(
         """<section class="sd-dashboard-heading">
@@ -107,7 +113,22 @@ def dashboard():
         <p>Compare product capabilities and review the evidence behind each assessment.</p>
         </section>"""
     )
-    market_summary(cards)
+    search, compare, chat = st.columns([3, 1.2, 1], vertical_alignment="bottom")
+    search.selectbox(
+        "Open a battlecard", sorted(cards, key=lambda k: card_label(cards, k).casefold()),
+        index=None, placeholder="Search by company name…",
+        format_func=lambda key: card_label(cards, key),
+        key="landscape_company", on_change=choose_battlecard,
+    )
+    compare.page_link(peers_page, label="Compare companies", icon=":material/compare_arrows:")
+    chat.page_link(chat_page, label="Ask MADi", icon=":material/forum:")
+    view = st.segmented_control(
+        "Landscape view", ["Competitor overview", "Market updates"],
+        default="Competitor overview", label_visibility="collapsed",
+    )
+    if view == "Market updates":
+        market_summary(cards)
+        return
     from profiles import INDUSTRIES, TYPES, canonical_cards, profile
 
     canonical = canonical_cards(cards)
@@ -285,12 +306,6 @@ def dashboard():
                     max_value=1,
                 )
             )
-    company = st.selectbox("Explore a battlecard", sorted(c["name"] for c in canonical))
-    if st.button("Open battlecard"):
-        st.session_state.open_company = next(
-            k for k, c in cards.items() if c["name"] == company and c in canonical
-        )
-        st.rerun()
 
 
 def monitor():

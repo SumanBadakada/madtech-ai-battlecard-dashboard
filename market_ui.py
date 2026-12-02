@@ -75,9 +75,6 @@ def market_summary(cards):
         a.metric("Changed this scan", changes)
         b.metric("Sources unavailable", f"{unavailable} / {len(rows)}")
         c.metric("Products to review", len(leads))
-        st.caption(
-            "Online observations across the catalog. The comparison charts below use reviewed battlecards."
-        )
         with st.expander("Browse scheduled source checks"):
             status = st.selectbox(
                 "Check result",
