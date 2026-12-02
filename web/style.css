@@ -44,7 +44,7 @@ input:focus-visible {
   outline-offset: 3px;
 }
 header {
-  height: 68px;
+  min-height: clamp(5rem, 6vw, 5.75rem);
   background: linear-gradient(105deg, #284B90 40%, #101B32);
   color: white;
   display: flex;
@@ -54,11 +54,11 @@ header {
 }
 .brand {
   display: flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 750;
-  font-size: 21px;
-  letter-spacing: -0.8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 1rem;
+  line-height: 1.2;
 }
 .workspace {
   border-left: 1px solid #526A89;
@@ -506,11 +506,13 @@ fieldset {
 }
 @media (max-width: 680px) {
   header {
+    min-height: 4.5rem;
     gap: 10px;
     padding: 0 16px;
   }
+  .brand strong { font-size: 1.55rem; }
   .brand {
-    font-size: 17px;
+    font-size: .9rem;
     line-height: 1.15;
   }
   .workspace {
@@ -565,5 +567,5 @@ fieldset {
   overflow-wrap: anywhere;
 }
 
-.brand strong { font-weight: 900; font-style: italic; }
+.brand strong { font-size: 1.875rem; line-height: 1; letter-spacing: -.035em; font-weight: 900; font-style: italic; }
 h1 em { font: italic 550 1em/1.1 "Playfair Display", Georgia, serif; color: #192C58; }

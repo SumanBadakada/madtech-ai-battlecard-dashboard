@@ -4,13 +4,6 @@
   padding: 4.4rem clamp(1rem, 3.4vw, 4rem) 3rem;
 }
 /* Navigation, editorial titles and actions follow the MADTECH.AI homepage. */
-.sd-masthead {
- display:flex; align-items:center; flex-wrap:wrap; gap:.45rem 1rem;
- padding:1.1rem clamp(1rem,2.6vw,2.4rem); color:white;
- background:linear-gradient(105deg,#284B90 40%,#101B32);
-}
-.sd-masthead strong {font-size:1.5rem; font-weight:900; font-style:italic; letter-spacing:-.035em;}
-.sd-masthead span {font-weight:550; border-left:1px solid #859BC4; padding-left:1rem;}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
  background:#E4EEFD; color:#204A96; border-radius:8px;
 }
@@ -57,8 +50,6 @@
  .sd-stat { padding:.7rem; }
 }
 @media (max-width: 600px) {
- .sd-masthead {align-items:flex-start;flex-direction:column;gap:.15rem;}
- .sd-masthead span {border:0;padding:0;font-size:.9rem;}
  [data-testid="stMainBlockContainer"] { padding:4.1rem 1rem 2rem; }
  .sd-summary { gap:.35rem; }
  .sd-stat span { font-size:.7rem; line-height:1.25; }
@@ -224,43 +215,62 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
 .vz-seg:hover, .vz-seg:focus { z-index:25; outline:none; }
 .vz-seg:hover { transform:none; filter:brightness(1.08) saturate(1.1); box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(36,113,248,.35); }
 
-/* ===== Top navigation bar styled like the madtech.ai header ===== */
+/* Keep Streamlit's native overflow menu and drawer at smaller widths. */
+:root {
+  --mt-header-height: clamp(5rem, 6vw, 5.75rem);
+  --mt-nav-size: clamp(1.05rem, 1.3vw, 1.25rem);
+}
 [data-testid="stHeader"] {
-  height:70px; background:linear-gradient(117deg,#274C92 60%,#0C172C 100%) !important;
-  box-shadow:0 6px 18px -10px rgba(12,23,44,.55);
+  height: var(--mt-header-height);
+  background: linear-gradient(110deg, #274C92 50%, #0C172C) !important;
+  box-shadow: 0 5px 16px -10px rgba(12,23,44,.5);
 }
-[data-testid="stToolbar"] { height:70px; padding:0 clamp(.75rem,2.4vw,2.2rem); align-items:center; }
-[data-testid="stHeaderLogo"] { height:34px !important; max-width:none !important; width:auto !important; margin-right:1.4rem; }
-/* Top-level links and dropdown triggers */
+[data-testid="stToolbar"] {
+  height: 100%;
+  padding-inline: clamp(0px, 1vw, 1rem);
+  align-items: center;
+}
+[data-testid="stToolbar"] [data-testid="stHeaderLogo"] {
+  height: clamp(3rem, 4vw, 3.5rem);
+  width: auto;
+  max-width: none;
+  display: block;
+}
+[data-testid="stToolbar"] .rc-overflow { align-items: center; justify-content: flex-end; }
+/* The native actions wrapper reserves 200px even when it contains just a menu. */
+[data-testid="stToolbar"] > div > div:has([data-testid="stMainMenu"]) { min-width: 0; }
 [data-testid="stTopNavLink"], [data-testid="stTopNavSection"] {
-  color:#fff !important; font-size:1rem !important; font-weight:500 !important; padding:.4rem .8rem !important;
-  border-radius:8px; background:transparent !important; height:auto !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2.75rem; padding: 0 .8rem; border-radius: .45rem;
+  color: #fff !important; font: 600 var(--mt-nav-size)/1.25 "DM Sans", sans-serif;
+  white-space: nowrap;
 }
-[data-testid="stTopNavLink"] *, [data-testid="stTopNavSection"] * { color:#fff !important; }
-[data-testid="stTopNavLink"] [data-testid="stIconMaterial"] { display:none; }
-[data-testid="stTopNavLink"]:hover, [data-testid="stTopNavSection"]:hover { background:rgba(255,255,255,.12) !important; }
-/* Active page: peach underline, like the site's accent colour */
-[data-testid="stTopNavLink"][aria-current="page"], [data-testid="stTopNavLinkContainer"]:has([aria-current="page"]) > [data-testid="stTopNavLink"],
-[data-testid="stTopNavSection"]:has([aria-current="page"]) {
-  box-shadow:inset 0 -3px 0 #FFD392; border-radius:8px 8px 2px 2px;
+[data-testid="stTopNavLink"] > span[label], [data-testid="stTopNavSection"] > span {
+  color: inherit; font: inherit;
 }
-/* Dropdown panels */
-[data-testid="stTopNavPopover"] { border-radius:12px !important; box-shadow:0 18px 40px -14px rgba(12,23,44,.45) !important; padding:.35rem !important; }
-[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"] { color:#192C58 !important; border-radius:8px; padding:.5rem .7rem !important; font-weight:500; }
-[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"] * { color:#192C58 !important; }
-[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"] [data-testid="stIconMaterial"] { color:#2471F8 !important; }
-[data-testid="stTopNavPopover"] [data-testid="stTopNavDropdownLink"]:hover { background:#EDF5FF !important; }
-/* Toolbar buttons (menu, deploy) on the dark bar */
-[data-testid="stToolbarActions"] button, [data-testid="stMainMenu"] button { color:#fff !important; }
-[data-testid="stMainMenu"] svg { color:#fff; }
-/* Room for the taller bar; the old in-page masthead is no longer used */
-[data-testid="stMainBlockContainer"] { padding-top:6.2rem !important; }
-.sd-masthead { display:none; }
-/* Phones: Streamlit moves the menu into a drawer; keep its button visible */
-[data-testid="stExpandSidebarButton"], [data-testid="stExpandSidebarButton"] * { color:#fff !important; }
-[data-testid="stSidebarHeader"] { background:linear-gradient(117deg,#274C92 60%,#0C172C 100%); border-radius:0 0 12px 12px; }
-[data-testid="stSidebarCollapseButton"] * { color:#fff !important; }
+[data-testid="stTopNavLink"] > span:has([data-testid="stIconMaterial"]) { display: none; }
+[data-testid="stTopNavSection"] svg { color: inherit; vertical-align: middle; }
+[data-testid="stTopNavLink"]:hover, [data-testid="stTopNavSection"]:hover,
+[data-testid="stToolbar"] [aria-expanded="true"] > [data-testid="stTopNavSection"] {
+  background: rgba(255,255,255,.14);
+}
+[data-testid="stTopNavLink"][aria-current="page"],
+.rc-overflow-item:has([data-testid="stTopNavDropdownLink"][aria-current="page"]) > [aria-haspopup] > [data-testid="stTopNavSection"] {
+  box-shadow: inset 0 -3px #FFD392;
+}
+[data-testid="stHeader"] :focus-visible { outline: 2px solid #FFD392; outline-offset: 2px; }
+[data-testid="stTopNavPopover"] { border-radius: 12px; box-shadow: 0 18px 40px -14px rgba(12,23,44,.45); }
+[data-testid="stTopNavDropdownLink"] { color:#192C58; border-radius:.45rem; }
+[data-testid="stTopNavDropdownLink"]:hover { background:#EDF5FF; }
+[data-testid="stToolbar"] button,
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] { color: #fff; }
+[data-testid="stTopNavDropdownLink"] [data-testid="stIconMaterial"] { color: #245DDA; }
+[data-testid="stToolbar"] button:hover { background: rgba(255,255,255,.14); }
+[data-testid="stSidebarHeader"] { background: linear-gradient(110deg,#274C92,#0C172C); }
+[data-testid="stSidebarCollapseButton"] { color: white; }
+[data-testid="stMainBlockContainer"] { padding-top: calc(var(--mt-header-height) + 1.5rem); }
 @media (max-width: 640px) {
-  [data-testid="stHeaderLogo"] { height:22px !important; margin-right:.4rem; }
-  [data-testid="stToolbar"] { padding:0 .6rem; }
+  :root { --mt-header-height: 4.5rem; }
+  [data-testid="stToolbar"] { padding-inline: 0; }
+  [data-testid="stToolbar"] [data-testid="stHeaderLogo"] { height: 2.75rem; }
 }
