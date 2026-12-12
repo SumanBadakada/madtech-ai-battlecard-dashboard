@@ -348,3 +348,26 @@ table.pc-matrix {border-collapse:collapse;width:100%;font-size:.86rem;color:#192
   .product-breakdown { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .landscape-metrics dt { font-size: .77rem; }
 }
+
+/* Battlecard strategy sections (GSCO template) */
+.bc-suites { margin-top:.3rem; display:flex; gap:.25rem; flex-wrap:wrap; }
+.bc-suite { font-size:.66rem; font-weight:700; letter-spacing:.04em; padding:.08rem .4rem; border-radius:5px; background:#EDF5FF; color:#245DDA; border:1px solid #D8E5F3; }
+.bc-swot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.bc-swot-cell { background:#fff; border:1px solid #D8E5F3; border-radius:14px; padding:.9rem 1.1rem; border-top:4px solid #2471F8; }
+.bc-swot-cell.weaknesses { border-top-color:#EE9A1E; }
+.bc-swot-cell.opportunities { border-top-color:#1BA37F; }
+.bc-swot-cell.threats { border-top-color:#DC4A62; }
+.bc-swot-cell h4 { margin:0; padding:0; font-size:1rem; color:#192C58; }
+.bc-swot-cell small { color:#475978; font-size:.76rem; }
+.bc-swot-cell ul { margin:.5rem 0 0; padding-left:1.1rem; }
+.bc-swot-cell li { margin:.3rem 0; line-height:1.45; font-size:.88rem; color:#192C58; }
+.bc-opps { display:flex; flex-direction:column; gap:.6rem; }
+.bc-opp { background:#fff; border:1px solid #D8E5F3; border-radius:12px; padding:.85rem 1.05rem; }
+.bc-opp-head { display:flex; justify-content:space-between; gap:.8rem; align-items:center; color:#192C58; }
+.bc-opp p { margin:.4rem 0 0; color:#192C58; font-size:.9rem; line-height:1.5; }
+.bc-roi { flex:none; font-size:.72rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:#EDF5FF; color:#245DDA; }
+.bc-roi.high { background:#E3F6EF; color:#0F7A5C; }
+.bc-roi.low { background:#F1F4F9; color:#475978; }
+table.bc-imp td { width:50%; }
+@media (max-width:700px) { .bc-swot { grid-template-columns:1fr; } }
+.bc-table table.bc-imp thead th:first-child { width:50%; }

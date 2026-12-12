@@ -28,3 +28,11 @@ The landscape dashboard aggregates the refreshed July 2026 cards. In **Live sour
 **Landscape → Market updates** shows scheduled market activity. The collector checks the product-source catalog and scans Awesome ETL and the YC company directory every six hours through GitHub Actions. Use **Actions → Market scan → Run workflow** for an extra pass. The collector publishes public observations to the `market-data` branch. The open Market updates view checks for a new snapshot every five minutes and retains the last downloaded scan during outages.
 
 Open **Find and add companies → Discovered products** to review directory matches. Saved cards with capability assessments appear in peer comparisons. Published pricing and rating comparisons keep their original evidence dates until reviewed.
+
+### Importing GSCO battlecards (November 2026 template)
+
+```sh
+python tools/import_gsco_battlecards.py data/battlecards.json path/to/MADTECH_vs_*.docx
+```
+
+The importer finds sections by heading (ratings, customer insights, capabilities with iPaaS/MDI suite tags, pricing, SWOT, business intelligence opportunities, implications and next steps, architecture and citations). A card that replaces an older edition is archived in `data/battlecard_editions.json` for trend tracking. Older July 2026 cards get the newer sections derived from facts already in the card, each labelled with its source; business intelligence opportunities and reviewer company-size splits stay empty until GSCO research covers that company. Run with `--enrich-only` to refresh derived sections without importing.

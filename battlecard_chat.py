@@ -96,6 +96,30 @@ def passages(card, madtech):
                 rev.get("note") or "No numeric rating is recorded in this card.",
                 "customer rating review g2 capterra",
             )
+        info = card.get("customers") or {}
+        add("Customers", info.get("summary"), "customers buyers audience segment vertical who serve")
+        if info.get("segments"):
+            add(
+                "Reviewer company size",
+                ", ".join(f"{k} {v}%" for k, v in info["segments"].items()),
+                "customers segment company size enterprise mid-market small business",
+            )
+        swot = card.get("swot") or {}
+        for key in ("strengths", "weaknesses", "opportunities", "threats"):
+            for item in swot.get(key, []):
+                add("SWOT " + key[:-1].replace("opportunitie", "opportunity"), item, "swot " + key)
+        for o in card.get("opportunities", []):
+            add(
+                f"BI opportunity ({o.get('roi', '')} ROI): {o['title']}",
+                o.get("detail", ""),
+                "opportunity roadmap enhancement build roi product",
+            )
+        for x in card.get("implications", []):
+            add(
+                "Next step: " + x["next_step"],
+                f"{x['implication']}: {x.get('detail', '')} Next step: {x.get('step_detail', '')}",
+                "implication next step action sales play outreach",
+            )
     for item in card.get("difference", []):
         add("MADTECH.AI differentiator", item, "differentiate positioning strength win")
     if madtech:

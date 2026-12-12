@@ -8,6 +8,7 @@ import streamlit as st
 from market_ui import discovery_queue
 from product_monitor import feeds
 from peers_ui import classification_chips
+from viz import legend, segmented_rows
 from profiles import canonical_cards
 
 from battlecards import (
@@ -51,7 +52,7 @@ def lookup(query):
     return matches, unavailable
 
 
-def comparison(rows, company, column):
+def comparison(rows, company, column, tags=None):
     if not rows:
         st.caption("No comparison recorded.")
         return
@@ -66,8 +67,12 @@ def comparison(rows, company, column):
     header = "".join(
         f'<th scope="col">{escape(h)}</th>' for h in (column, company, "MADTECH.AI")
     )
+    def label(k):
+        chips = "".join(f'<span class="bc-suite">{escape(t)}</span>' for t in (tags or {}).get(k, []))
+        return cell(k) + (f'<div class="bc-suites">{chips}</div>' if chips else "")
+
     body = "".join(
-        f'<tr><th scope="row">{cell(k)}</th><td>{cell(a)}</td><td>{cell(b)}</td></tr>'
+        f'<tr><th scope="row">{label(k)}</th><td>{cell(a)}</td><td>{cell(b)}</td></tr>'
         for k, a, b in rows
     )
     st.html(
@@ -270,6 +275,109 @@ def positioning_map(card):
         <figcaption>{"".join(legend)}</figcaption></figure>"""
 
 
+def provenance(text):
+    """Small note saying where a section's content came from."""
+    if text:
+        st.caption(f"Source: {text}")
+
+
+def swot_grid(swot, name):
+    boxes = [
+        ("strengths", "Strengths", "MADTECH.AI advantages"),
+        ("weaknesses", "Weaknesses", f"Where {name} holds its own"),
+        ("opportunities", "Opportunities", "Openings to pursue"),
+        ("threats", "Threats", "Risks to watch"),
+    ]
+    cells = []
+    for key, title, sub in boxes:
+        items = swot.get(key) or []
+        body = (
+            "<ul>" + "".join(f"<li>{escape(i)}</li>" for i in items) + "</ul>"
+            if items
+            else '<p class="bc-missing">None identified in this card.</p>'
+        )
+        cells.append(f'<div class="bc-swot-cell {key}"><h4>{title}</h4><small>{escape(sub)}</small>{body}</div>')
+    st.html(f'<div class="bc-swot">{"".join(cells)}</div>')
+
+
+def strategy(card):
+    name = card["name"]
+    swot = card.get("swot") or {}
+    st.subheader("SWOT analysis")
+    if swot:
+        st.caption(swot.get("perspective", ""))
+        swot_grid(swot, name)
+        provenance(swot.get("source"))
+    else:
+        st.caption("No SWOT recorded for this card.")
+
+    st.subheader("Business intelligence opportunities")
+    opps = card.get("opportunities") or []
+    if opps:
+        st.caption("Ranked opportunities to expand MADTECH.AI's capabilities, highest ROI first.")
+        st.html(
+            '<div class="bc-opps">'
+            + "".join(
+                f'<div class="bc-opp"><div class="bc-opp-head"><b>{i}. {escape(o["title"])}</b>'
+                f'<span class="bc-roi {escape(o.get("roi", "").lower())}">{escape(o.get("roi", ""))} ROI</span></div>'
+                f'<p>{escape(o.get("detail", ""))}</p></div>'
+                for i, o in enumerate(opps, 1)
+            )
+            + "</div>"
+        )
+        provenance(card.get("edition"))
+    else:
+        st.info(
+            "Not yet researched for this card. Business intelligence opportunities come from GSCO research "
+            "and will be added when this company is refreshed in the newer battlecard template."
+        )
+
+    st.subheader(f"Implications & possible next steps")
+    imps = card.get("implications") or []
+    if imps:
+        st.html(
+            '<div class="bc-table"><table class="bc-imp"><thead><tr><th>Implication for MADTECH.AI</th>'
+            '<th>Possible next step</th></tr></thead><tbody>'
+            + "".join(
+                f'<tr><td><b>{escape(x["implication"])}</b><br>{escape(x.get("detail", ""))}</td>'
+                f'<td><b>{escape(x["next_step"])}</b><br>{escape(x.get("step_detail", ""))}</td></tr>'
+                for x in imps
+            )
+            + "</tbody></table></div>"
+        )
+        provenance(card.get("implications_source") or card.get("edition"))
+    else:
+        st.caption("No implications recorded for this card.")
+
+
+def customer_insights(card):
+    info = card.get("customers") or {}
+    st.subheader("Customer insights")
+    if not any(info.get(k) for k in ("segments", "summary", "data_access")):
+        st.caption("No customer information recorded for this card.")
+        return
+    segments = info.get("segments") or {}
+    if segments:
+        keys = ["Small-Business", "Mid-Market", "Enterprise"]
+        colors = dict(zip(keys, ["#8EC5FF", "#2471F8", "#192C58"]))
+        st.caption(f"Reviewer company size ({info.get('segment_source') or 'G2'})")
+        st.html(
+            legend([(k, colors[k]) for k in keys])
+            + segmented_rows(
+                [{"label": card["name"], "counts": segments,
+                  "right": " · ".join(f"{segments.get(k, 0)}%" for k in keys)}],
+                keys, colors, 100, "% of reviewers"
+            )
+        )
+    else:
+        st.caption("Reviewer company-size split: not yet researched for this card.")
+    if info.get("summary"):
+        points("Who they serve" if not segments else "What reviewers say", [info["summary"]])
+    if info.get("data_access"):
+        points("Data they access", [info["data_access"]])
+    provenance(info.get("source"))
+
+
 def battlecards(gate, view, peers_page=None):
     cards = library()
     if view == "Find and add companies":
@@ -299,9 +407,11 @@ def battlecards(gate, view, peers_page=None):
     if card in canonical_cards(cards) and st.button("Compare this company", icon=":material/compare_arrows:"):
         st.session_state.compare_company = name
         st.switch_page(peers_page)
-    overview, features, price, reviews, references = st.tabs(
-        ["Brief", "Product", "Pricing", "Reviews", "Sources"]
+    overview, plan, features, price, reviews, references = st.tabs(
+        ["Brief", "Strategy", "Product", "Pricing", "Customers & reviews", "Sources"]
     )
+    with plan:
+        strategy(card)
     with overview:
         if card["overview"]:
             st.subheader("Company overview")
@@ -345,6 +455,7 @@ def battlecards(gate, view, peers_page=None):
                 filtered,
                 name,
                 "Capability" if section == "Capabilities" else "Dimension",
+                card.get("feature_suites") if section == "Capabilities" else None,
             )
         if card.get("evidence"):
             with st.expander("Vendor documentation"):
@@ -358,10 +469,12 @@ def battlecards(gate, view, peers_page=None):
         comparison(card["pricing"], name, "Parameter")
         if card.get("edition"):
             st.caption(
-                "July 2026 card terms. The accompanying pricing audit flags potential user licences, cloud charges, setup fees and minimum terms. Confirm the current quote with the vendor."
+                f"{card['edition']} card terms. Pricing can include user licences, cloud charges, setup fees and minimum terms. Confirm the current quote with the vendor."
             )
         points("MADTECH.AI responses", card["value"])
     with reviews:
+        customer_insights(card)
+        st.subheader("Ratings")
         data = card["reviews"]
         if not any(data.get(k) for k in ("ratings", "likes", "concerns", "note")):
             st.caption("Customer feedback was not provided for this card.")
@@ -390,6 +503,15 @@ def battlecards(gate, view, peers_page=None):
             points("MADTECH.AI response", [card["review_position"]])
     with references:
         st.caption(card["source"])
+        if card.get("claims"):
+            with st.expander("Which source supports each claim"):
+                st.html(
+                    '<div class="bc-table"><table><thead><tr><th>Claim / section</th><th>Citations</th></tr></thead><tbody>'
+                    + "".join(
+                        f'<tr><td>{escape(c["claim"])}</td><td>{escape(c["refs"])}</td></tr>' for c in card["claims"]
+                    )
+                    + "</tbody></table></div>"
+                )
         for ref in card.get("citations", []):
             if valid_link(ref["url"]):
                 st.html(

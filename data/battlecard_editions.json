@@ -1,0 +1,707 @@
+[
+ {
+  "name": "integrate.io",
+  "headline": "Low-Code ETL & Data Pipeline Platform",
+  "overview": "integrate.io (formerly Xplenty) is a low-code ETL/ELT and reverse-ETL platform with a visual drag-and-drop pipeline builder used to move and transform data between sources, warehouses, CRMs, and ERPs. It is a data-movement layer only — it provides no included warehouse, no analytics or BI, no marketing science models, and no AI decision intelligence.\n\nData They Access: Databases, SaaS apps, and files piped to warehouses/CRMs (Salesforce, NetSuite, HubSpot) via low-code ETL/ELT and reverse ETL.\n\nWho They Target: Data engineers and RevOps teams needing operational ETL without heavy code.",
+  "insight": "\"integrate.io builds the pipes; it does not build the answers — MADTECH.AI moves the same data and then delivers the warehouse, dashboards, models, and prescriptive AI it stops short of.\"",
+  "features": [
+   [
+    "Pre-built marketing data connectors",
+    "✓  Broad connector library for databases, SaaS, and warehouses",
+    "✓  500+ data connectors across all industries and channels"
+   ],
+   [
+    "Custom Connectors & Destinations",
+    "✓  API/REST connector and custom source support",
+    "✓  Full custom connector and destination support"
+   ],
+   [
+    "ELT/ETL Automation",
+    "✓  Core low-code ELT/ETL + reverse ETL engine",
+    "✓  Automated ELT/ETL; real-time & scheduled pipeline management"
+   ],
+   [
+    "Trade Elements Mapping System (TEMS)",
+    "✗  Not offered",
+    "✓  Taxonomy mapping and enrichment"
+   ],
+   [
+    "Custom Transformations",
+    "✓  Visual, no-code transformations and expressions",
+    "✓  Built-in standard and custom transformations"
+   ],
+   [
+    "Data Pipeline Status Tracking",
+    "✓  Pipeline scheduling, monitoring, and error handling",
+    "✓  SLA monitoring, diagnostic reports, real-time quality alerts"
+   ],
+   [
+    "AI-Based Root Cause Analysis",
+    "✗  Not offered",
+    "✓  Built-in AI monitoring and automated root cause analysis"
+   ],
+   [
+    "Data Warehouse",
+    "✗  Not offered",
+    "✓  Includes free, secure Amazon Redshift multi-tenant warehouse"
+   ],
+   [
+    "Cloud Cost Estimator & Forecaster",
+    "✗  Not offered",
+    "✓  Cost monitoring and forecasting built in"
+   ],
+   [
+    "Conversational AI Assistant",
+    "✗  Not offered",
+    "✓  MADi answers questions in plain English; descriptive, diagnostic & prescriptive"
+   ],
+   [
+    "Data Pipeline Diagnostic Report",
+    "✗  Not offered",
+    "✓  Automated data diagnostic and validation reports per pipeline"
+   ],
+   [
+    "Enterprise-Level Roll-Up",
+    "✗  Not offered",
+    "✓  Built into the reporting layer; multi-channel roll-up"
+   ],
+   [
+    "Embedded Approaches",
+    "✗  Not offered",
+    "✓  Supports embedded analytics and white-label integration"
+   ],
+   [
+    "Data & Marketing Science Models",
+    "✗  Not offered",
+    "✓  600+ available (MMM, MTA, Incrementality, RFM, LTV, Creative Eff.)"
+   ],
+   [
+    "Automated Reporting Dashboards",
+    "✗  Not offered",
+    "✓  400+ AI-infused SMART dashboards, scorecards, and widgets"
+   ],
+   [
+    "Dashboard Designer",
+    "✗  Not offered",
+    "✓  Full drag-and-drop dashboard designer"
+   ],
+   [
+    "Customizable Rules-Based Alerts",
+    "✓  Configurable pipeline alerts and notifications",
+    "✓  Full alerting system with user-configurable rules"
+   ],
+   [
+    "Advanced Attribution Models",
+    "✗  Not offered",
+    "✓  Complete matrix: MTA, MMM, Incrementality, Causality, Creative Eff."
+   ],
+   [
+    "24-Hour Technical Support",
+    "!  Support included but 24/7 SLA tied to higher tiers",
+    "✓  24/7/365 support included by default in all plans"
+   ],
+   [
+    "White Label",
+    "✗  Not offered",
+    "✓  Full white-labeling with logos, colors, and custom domain"
+   ]
+  ],
+  "pricing": [
+   [
+    "Pricing Model",
+    "Subscription, tiered by features/connectors; Core tier ~$1,999/mo.",
+    "Flat-rate, tiered by suite, module, and solution"
+   ],
+   [
+    "Structure",
+    "Tiered plans; costs scale with data volume, features, and integrations. No analytics included.",
+    "Transparent, value-based, all-inclusive. No per-record, per-connector, or destination fees."
+   ],
+   [
+    "Public Pricing",
+    "Core ~$1,999/mo; enterprise custom. No included warehouse or BI.",
+    "15-day free trial. iPaaS $999/mo · Decision Intelligence Growth $1,999/mo · Decision Intelligence Suite $2,999/mo (billed annually)."
+   ],
+   [
+    "Predictability",
+    "Medium — flat platform fee but downstream warehouse/BI costs are separate.",
+    "High — fixed costs, no surprises. Connectors, warehouse, dashboards & 24/7 support included."
+   ]
+  ],
+  "architecture": [
+   [
+    "Platform Type",
+    "Low-code ETL/ELT & reverse-ETL data pipeline platform",
+    "Unified decision intelligence platform (integration + analytics + AI)"
+   ],
+   [
+    "Data Model",
+    "Pipeline/transformation jobs; no unified analytical model",
+    "Unified marketing data model with TEMS taxonomy mapping and enrichment"
+   ],
+   [
+    "Integration Architecture",
+    "Visual low-code ETL/ELT + reverse ETL connectors",
+    "500+ prebuilt data connectors with automated ELT/ETL and custom connectors"
+   ],
+   [
+    "AI / ML Layer",
+    "None — no analytical/ML modeling layer",
+    "MADi AI assistant + 600+ models (MMM, MTA, Incrementality, RFM, LTV)"
+   ],
+   [
+    "Data Warehouse",
+    "Bring-your-own warehouse required (Snowflake, Redshift, etc.)",
+    "Included secure Amazon Redshift multi-tenant warehouse"
+   ],
+   [
+    "Reporting Infrastructure",
+    "Pipeline monitoring only; no BI/analytics reporting",
+    "400+ AI-infused SMART dashboards, scorecards, and widgets"
+   ],
+   [
+    "Security & Compliance",
+    "SOC 2, HIPAA, GDPR compliance features",
+    "SOC 2 Type II + ISO certified"
+   ],
+   [
+    "Total Cost of Ownership",
+    "Platform fee plus separate warehouse and BI stack",
+    "Single fixed subscription including warehouse, dashboards, models & 24/7 support"
+   ]
+  ],
+  "challenges": [
+   "1  Pipes Without Analytics\nintegrate.io moves and transforms data but provides no warehouse, dashboards, models, or AI — customers must buy and integrate those separately.",
+   "2  Assembly Required\nA working stack requires stitching integrate.io to a warehouse and a BI tool, adding cost, vendors, and engineering time.",
+   "3  Engineer-Centric\nThe platform targets data engineers; marketing teams cannot self-serve insight from it.",
+   "4  No Decision Intelligence\nNo attribution, incrementality, forecasting, or prescriptive recommendations."
+  ],
+  "value": [
+   "✓  Integration Plus Intelligence\nMADTECH.AI includes 500+ connectors, ELT/ETL, a Redshift warehouse, 400+ dashboards, and 600+ models in one platform.",
+   "✓  One Vendor, One Bill\nMADTECH.AI collapses the stack into a single fixed-price platform — no separate warehouse or BI contracts.",
+   "✓  Marketing-Ready by Default\nMADi and prebuilt marketing dashboards let marketers ask questions and act without engineering.",
+   "✓  Prescriptive AI\nMADTECH.AI delivers MMM, MTA, incrementality, and MADi's next-best-action guidance on the unified data."
+  ],
+  "difference": [
+   "Pricing Transparency\nClear, tiered pricing with no hidden data, connector, or destination fees. What you see is what you pay.",
+   "Built-In, Secure Data Warehouse\nFree, pre-configured Amazon Redshift included. No third-party setup, no delays, no extra cost.",
+   "Decision Intelligence, Not Just Reporting\nGoes beyond dashboards. Delivers AI-driven root cause analysis, prescriptive recommendations, and predictive forecasting.",
+   "Seamless Data Integration\n500+ data connectors across all industries and channels, with automated ETL/ELT/TEMS. Unify every data source without data engineers.",
+   "Open & Interoperable\nIntegrate your existing BI tools (Power BI, Tableau, Looker) or data warehouses (Snowflake, Redshift). No vendor lock-in.",
+   "Conversational AI (MADi)\nAsk questions about your data in plain English. Get instant AI-generated insights, next-best actions, and prescriptive guidance."
+  ],
+  "reviews": {
+   "ratings": {
+    "G2": "4.3/5 across 199+ verified reviews",
+    "Capterra": "4.4/5 across 25+ verified reviews"
+   },
+   "period": "Reported in the July 2026 source edition",
+   "note": ""
+  },
+  "source": "MADTECH_vs_integrate_io_Battlecard.docx",
+  "origin": "Supplied battlecard",
+  "edition": "July 2026",
+  "citations": [
+   {
+    "label": "[1] integrate.io — Homepage / Platform. Low-code ETL/ELT and reverse-ETL positioning; connector library. URL:",
+    "url": "https://www.integrate.io/"
+   },
+   {
+    "label": "[2] G2 — integrate.io Pricing. Core tier ~$1,999/mo; tiered subscription model. URL:",
+    "url": "https://www.g2.com/products/integrate-io/pricing"
+   },
+   {
+    "label": "[3] SelectHub — integrate.io Review. Formerly Xplenty; founding/positioning; features. URL:",
+    "url": "https://www.selecthub.com/p/etl-tools/integrate-io/"
+   },
+   {
+    "label": "[4] G2 — integrate.io Reviews. 4.3/5 across ~199 reviews; strengths and limitations. URL:",
+    "url": "https://www.g2.com/products/integrate-io/reviews"
+   },
+   {
+    "label": "[5] TechRepublic — integrate.io Review. Features, pricing, pros and cons. URL:",
+    "url": "https://www.techrepublic.com/article/integrate-io-review/"
+   },
+   {
+    "label": "[6] Gartner Peer Insights — integrate.io. ETL/reverse-ETL positioning and ratings. URL:",
+    "url": "https://www.gartner.com/reviews/product/integrate-dot"
+   },
+   {
+    "label": "[7] MADTECH.AI — Homepage. 500+ connectors, 400+ dashboards, MADi, SOC 2 Type II, ISO, white label. URL:",
+    "url": "https://madtech.ai/"
+   },
+   {
+    "label": "[8] MADTECH.AI — Plans and Pricing. iPaaS $999/mo; DI Growth $1,999/mo; DI Suite $2,999/$4,999; 15-day free trial; 24/7 support. URL:",
+    "url": "https://madtech.ai/plans-and-pricing/"
+   }
+  ]
+ },
+ {
+  "name": "Omatic",
+  "headline": "Nonprofit Data Integration / iPaaS",
+  "overview": "Omatic is an integration platform (iPaaS/middleware) built exclusively for nonprofits, connecting fundraising, CRM, email, and payment systems (Raiser's Edge, Salesforce, etc.) to keep constituent data clean and synced. It is a nonprofit-specialized data-movement layer — strong at integration and data hygiene — but it is not a decision-intelligence platform: it provides no included analytical data warehouse, no marketing science models, no cross-channel dashboards, and no conversational AI.\n\nData They Access: Nonprofit systems: fundraising/CRM (Raiser's Edge, Salesforce), email, events, payments, and data-hygiene sources.\n\nWho They Target: Nonprofit operations/data teams integrating and cleaning constituent data across systems.",
+  "insight": "\"Omatic keeps your nonprofit systems in sync; MADTECH.AI syncs the same systems and then delivers the warehouse, dashboards, models, and prescriptive AI that integration alone can never provide.\"",
+  "features": [
+   [
+    "Pre-built marketing data connectors",
+    "✓  Prebuilt connectors for major nonprofit CRMs and fundraising systems",
+    "✓  500+ data connectors across all industries and channels"
+   ],
+   [
+    "Custom Connectors & Destinations",
+    "✓  Configurable integrations/mappings for custom nonprofit sources",
+    "✓  Full custom connector and destination support"
+   ],
+   [
+    "ELT/ETL Automation",
+    "✓  Data integration/sync automation (Omatic Cloud)",
+    "✓  Automated ELT/ETL; real-time & scheduled pipeline management"
+   ],
+   [
+    "Trade Elements Mapping System (TEMS)",
+    "✗  Not offered",
+    "✓  Taxonomy mapping and enrichment"
+   ],
+   [
+    "Custom Transformations",
+    "✓  Field mapping, matching, and data-hygiene transformations",
+    "✓  Built-in standard and custom transformations"
+   ],
+   [
+    "Data Pipeline Status Tracking",
+    "✓  Sync monitoring and data-quality controls",
+    "✓  SLA monitoring, diagnostic reports, real-time quality alerts"
+   ],
+   [
+    "AI-Based Root Cause Analysis",
+    "✗  Not offered",
+    "✓  Built-in AI monitoring and automated root cause analysis"
+   ],
+   [
+    "Data Warehouse",
+    "✗  Not offered",
+    "✓  Includes free, secure Amazon Redshift multi-tenant warehouse"
+   ],
+   [
+    "Cloud Cost Estimator & Forecaster",
+    "✗  Not offered",
+    "✓  Cost monitoring and forecasting built in"
+   ],
+   [
+    "Conversational AI Assistant",
+    "✗  Not offered",
+    "✓  MADi answers questions in plain English; descriptive, diagnostic & prescriptive"
+   ],
+   [
+    "Data Pipeline Diagnostic Report",
+    "✗  Not offered",
+    "✓  Automated data diagnostic and validation reports per pipeline"
+   ],
+   [
+    "Enterprise-Level Roll-Up",
+    "✗  Not offered",
+    "✓  Built into the reporting layer; multi-channel roll-up"
+   ],
+   [
+    "Embedded Approaches",
+    "✗  Not offered",
+    "✓  Supports embedded analytics and white-label integration"
+   ],
+   [
+    "Data & Marketing Science Models",
+    "✗  Not offered",
+    "✓  600+ available (MMM, MTA, Incrementality, RFM, LTV, Creative Eff.)"
+   ],
+   [
+    "Automated Reporting Dashboards",
+    "✗  Not offered",
+    "✓  400+ AI-infused SMART dashboards, scorecards, and widgets"
+   ],
+   [
+    "Dashboard Designer",
+    "✗  Not offered",
+    "✓  Full drag-and-drop dashboard designer"
+   ],
+   [
+    "Customizable Rules-Based Alerts",
+    "!  Sync/error notifications; not full rules-based analytics alerts",
+    "✓  Full alerting system with user-configurable rules"
+   ],
+   [
+    "Advanced Attribution Models",
+    "✗  Not offered",
+    "✓  Complete matrix: MTA, MMM, Incrementality, Causality, Creative Eff."
+   ],
+   [
+    "24-Hour Technical Support",
+    "!  Nonprofit-focused support; 24/7 SLA not standard",
+    "✓  24/7/365 support included by default in all plans"
+   ],
+   [
+    "White Label",
+    "✗  Not offered",
+    "✓  Full white-labeling with logos, colors, and custom domain"
+   ]
+  ],
+  "pricing": [
+   [
+    "Pricing Model",
+    "Custom subscription by connectors/volume and nonprofit system footprint.",
+    "Flat-rate, tiered by suite, module, and solution"
+   ],
+   [
+    "Structure",
+    "Priced by integrations and record volume; scales with connected systems.",
+    "Transparent, value-based, all-inclusive. No per-record, per-connector, or destination fees."
+   ],
+   [
+    "Public Pricing",
+    "Not published; custom quotes. Integration only — no warehouse, dashboards, or models.",
+    "15-day free trial. iPaaS $999/mo · Decision Intelligence Growth $1,999/mo · Decision Intelligence Suite $2,999/mo (billed annually)."
+   ],
+   [
+    "Predictability",
+    "Medium — scales with connectors and volume; separate BI/analytics cost on top.",
+    "High — fixed costs, no surprises. Connectors, warehouse, dashboards & 24/7 support included."
+   ]
+  ],
+  "architecture": [
+   [
+    "Platform Type",
+    "Nonprofit iPaaS / integration middleware",
+    "Unified decision intelligence platform (integration + analytics + AI)"
+   ],
+   [
+    "Data Model",
+    "Constituent-record sync/hygiene across systems",
+    "Unified marketing data model with TEMS taxonomy mapping and enrichment"
+   ],
+   [
+    "Integration Architecture",
+    "Prebuilt nonprofit connectors + configurable mappings (Omatic Cloud)",
+    "500+ prebuilt data connectors with automated ELT/ETL and custom connectors"
+   ],
+   [
+    "AI / ML Layer",
+    "None; matching/dedup logic, not analytical ML",
+    "MADi AI assistant + 600+ models (MMM, MTA, Incrementality, RFM, LTV)"
+   ],
+   [
+    "Data Warehouse",
+    "None; data flows between the customer's systems",
+    "Included secure Amazon Redshift multi-tenant warehouse"
+   ],
+   [
+    "Reporting Infrastructure",
+    "Sync monitoring/data-quality views; no BI dashboards",
+    "400+ AI-infused SMART dashboards, scorecards, and widgets"
+   ],
+   [
+    "Security & Compliance",
+    "Nonprofit-grade data security controls",
+    "SOC 2 Type II + ISO certified"
+   ],
+   [
+    "Total Cost of Ownership",
+    "Integration subscription plus separate BI stack",
+    "Single fixed subscription including warehouse, dashboards, models & 24/7 support"
+   ]
+  ],
+  "challenges": [
+   "1  Clean Data, No Analytics\nOmatic syncs and cleans nonprofit data but provides no warehouse, dashboards, or models to analyze it — a separate BI stack is still required.",
+   "2  Middleware, Not a Platform\nAs middleware, Omatic feeds other systems but is not where decisions get made.",
+   "3  Nonprofit CRM-Centric Scope\nFocus is fundraising/CRM sync, not unifying ad, web, and campaign performance data.",
+   "4  Opaque Pricing\nQuote-only pricing scales with connectors and volume, complicating budgeting."
+  ],
+  "value": [
+   "✓  Integration Plus Intelligence\nMADTECH.AI unifies the same sources and includes a warehouse, 400+ dashboards, and 600+ models.",
+   "✓  Where Decisions Get Made\nMADTECH.AI turns unified data into prescriptive answers via MADi and the full model library.",
+   "✓  Full Marketing Scope\nMADTECH.AI unifies marketing, advertising, and fundraising channels for complete measurement.",
+   "✓  Transparent Flat Pricing\nMADTECH.AI publishes fixed tiers with connectors, warehouse, dashboards, and support included."
+  ],
+  "difference": [
+   "Pricing Transparency\nClear, tiered pricing with no hidden data, connector, or destination fees. What you see is what you pay.",
+   "Built-In, Secure Data Warehouse\nFree, pre-configured Amazon Redshift included. No third-party setup, no delays, no extra cost.",
+   "Decision Intelligence, Not Just Reporting\nGoes beyond dashboards. Delivers AI-driven root cause analysis, prescriptive recommendations, and predictive forecasting.",
+   "Seamless Data Integration\n500+ data connectors across all industries and channels, with automated ETL/ELT/TEMS. Unify every data source without data engineers.",
+   "Open & Interoperable\nIntegrate your existing BI tools (Power BI, Tableau, Looker) or data warehouses (Snowflake, Redshift). No vendor lock-in.",
+   "Conversational AI (MADi)\nAsk questions about your data in plain English. Get instant AI-generated insights, next-best actions, and prescriptive guidance."
+  ],
+  "reviews": {
+   "ratings": {},
+   "period": "Reported in the July 2026 source edition",
+   "note": "Omatic has minimal public G2/Capterra rating coverage at time of research (July 2026); no alternative rated-review source with sufficient volume was found. Evaluate via references and direct reference checks."
+  },
+  "source": "MADTECH_vs_Omatic_Battlecard.docx",
+  "origin": "Supplied battlecard",
+  "edition": "July 2026",
+  "citations": [
+   {
+    "label": "[1] Omatic — Homepage. Nonprofit data integration / iPaaS positioning. URL:",
+    "url": "https://omaticsoftware.com/"
+   },
+   {
+    "label": "[2] Omatic — About. Founded 2002; Charleston, SC; 3,000+ nonprofit clients. URL:",
+    "url": "https://omaticsoftware.com/about/"
+   },
+   {
+    "label": "[3] Omatic — Middleware/iPaaS eBook. iPaaS/middleware role for nonprofits; scope vs. analytics. URL:",
+    "url": "https://omaticsoftware.com/ebook/middleware-ipaas-and-isaas-for-nonprofits-cutting-through-the-confusion/"
+   },
+   {
+    "label": "[4] Omatic — Nonprofit Data Management. Connectors, sync, and data-hygiene capabilities. URL:",
+    "url": "https://omaticsoftware.com/solutions/nonprofit-data-management/"
+   },
+   {
+    "label": "[5] SC Governor's Office — Omatic Expansion. Charleston County HQ/expansion; company facts. URL:",
+    "url": "https://governor.sc.gov/news/2021-02/omatic-software-expanding-operations-charleston-county"
+   },
+   {
+    "label": "[6] LinkedIn — Omatic. Company overview and nonprofit integration focus. URL:",
+    "url": "https://www.linkedin.com/company/omatic-software"
+   },
+   {
+    "label": "[7] MADTECH.AI — Homepage. 500+ connectors, 400+ dashboards, MADi, SOC 2 Type II, ISO, white label. URL:",
+    "url": "https://madtech.ai/"
+   },
+   {
+    "label": "[8] MADTECH.AI — Plans and Pricing. iPaaS $999/mo; DI Growth $1,999/mo; DI Suite $2,999/$4,999; 15-day trial; 24/7 support. URL:",
+    "url": "https://madtech.ai/plans-and-pricing/"
+   }
+  ]
+ },
+ {
+  "name": "Zapier",
+  "headline": "Workflow automation, AI workflows, agents, and 9,000+ app integrationsFounded: 2011 · HQ: ",
+  "overview": "Zapier — Workflow automation, AI workflows, agents, and 9,000+ app integrationsFounded: 2011 · HQ: San Francisco, CA / remote-first · Category: Data Integration, ELT & UnificationZapier is a workflow automation platform that connects 9,000+ apps and now positions around AI workflows, agents, and orchestration. It is extremely fast for automating tasks but is not an analytics-grade marketing data warehouse, transformation, attribution, or decision intelligence platform.\n\nData They Access: Based on public materials: Individuals, SMBs, startups, and operations teams that need fast no-code automations across SaaS apps without engineering resources. Best fit for task/workflow automation and lightweight app integrations, not governed ma...\n\nWho They Target: Individuals, SMBs, startups, and operations teams that need fast no-code automations across SaaS apps without engineering resources. Best fit for task/workflow automation and lightweight app integrations, not governed marketing data pipelines or decision intelligence.",
+  "insight": "Zapier can be credible in its category, but MADTECH.AI wins when the buyer needs connected data to become decisions: governed pipelines, included warehouse, dashboards, MADi, marketing science models, and actionable recommendations in one hub.",
+  "features": [
+   [
+    "Pre-built Data Connectors",
+    "✓  9,000+ app integrations, webhooks, API actions, and AI workflows",
+    "✓  500+ data connectors across all industries and channels"
+   ],
+   [
+    "Custom Connectors & Destinations",
+    "✓  9,000+ app integrations, webhooks, API actions, and AI workflows",
+    "✓  Full custom connector and destination support"
+   ],
+   [
+    "ELT/ETL Automation",
+    "✓  9,000+ app integrations, webhooks, API actions, and AI workflows",
+    "✓  Automated ELT/ETL; real-time & scheduled pipeline management"
+   ],
+   [
+    "Trade Elements Mapping System (TEMS)",
+    "✓  Task/event-based Zaps across applications",
+    "✓  Taxonomy mapping and enrichment"
+   ],
+   [
+    "Custom Transformations",
+    "!  Not verified — confirm before external use",
+    "✓  Built-in standard and custom transformations"
+   ],
+   [
+    "Data Pipeline Status Tracking",
+    "!  Not verified — confirm before external use",
+    "✓  SLA monitoring, diagnostic reports, real-time quality alerts"
+   ],
+   [
+    "AI-Based Root Cause Analysis",
+    "!  Not verified — confirm before external use",
+    "✓  Built-in AI monitoring and automated root cause analysis"
+   ],
+   [
+    "Data Warehouse",
+    "✗  No included analytics warehouse",
+    "✓  Includes free, secure Amazon Redshift multi-tenant warehouse"
+   ],
+   [
+    "Cloud Cost Estimator & Forecaster",
+    "!  Not verified — confirm before external use",
+    "✓  Cost monitoring and forecasting built in"
+   ],
+   [
+    "Conversational AI Assistant",
+    "✗  AI workflow/agent orchestration; not analytics/marketing science AI",
+    "✓  MADi answers questions in plain English; descriptive, diagnostic & prescriptive"
+   ],
+   [
+    "Data Pipeline Diagnostic Report",
+    "!  Not verified — confirm before external use",
+    "✓  Automated data diagnostic and validation reports per pipeline"
+   ],
+   [
+    "Enterprise-Level Roll-Up",
+    "!  Not verified — confirm before external use",
+    "✓  Built into the reporting layer; multi-channel roll-up"
+   ],
+   [
+    "Embedded Approaches",
+    "!  Not verified — confirm before external use",
+    "✓  Supports embedded analytics and white-label integration"
+   ],
+   [
+    "Data & Marketing Science Models",
+    "✗  AI workflow/agent orchestration; not analytics/marketing science AI",
+    "✓  600+ available (MMM, MTA, Incrementality, RFM, LTV, Creative Eff.)"
+   ],
+   [
+    "Automated Reporting Dashboards",
+    "✗  Zap/task history and workflow monitoring, not BI dashboards",
+    "✓  400+ AI-infused SMART dashboards, scorecards, and widgets"
+   ],
+   [
+    "Dashboard Designer",
+    "!  Not verified — confirm before external use",
+    "✓  Full drag-and-drop dashboard designer"
+   ],
+   [
+    "Customizable Rules-Based Alerts",
+    "!  Not verified — confirm before external use",
+    "✓  Full alerting system with user-configurable rules"
+   ],
+   [
+    "Advanced Attribution Models",
+    "!  Not verified — confirm before external use",
+    "✓  Complete matrix: MTA, MMM, Incrementality, Causality, Creative Eff."
+   ],
+   [
+    "24-Hour Technical Support",
+    "!  Not verified — confirm before external use",
+    "✓  24/7/365 support included by default in all plans"
+   ],
+   [
+    "White Label",
+    "!  Not verified — confirm before external use",
+    "✓  Full white-labeling with logos, colors, and custom domain"
+   ]
+  ],
+  "pricing": [
+   [
+    "Pricing Model",
+    "Task-Based Cost GrowthHigh-volume automations can create billing surprises.",
+    "Flat-rate, tiered by suite, module, and solution"
+   ],
+   [
+    "Structure",
+    "Not verified — confirm before external use",
+    "Transparent, value-based, all-inclusive. No per-record, per-connector, or destination fees."
+   ],
+   [
+    "Public Pricing",
+    "Not verified — confirm before external use",
+    "15-day free trial. iPaaS $999/mo · Decision Intelligence Growth $1,999/mo · Decision Intelligence Suite $2,999/mo (billed annually)."
+   ],
+   [
+    "Predictability",
+    "Not verified — confirm before external use",
+    "High — fixed costs, no surprises. Connectors, warehouse, dashboards & 24/7 support included."
+   ]
+  ],
+  "architecture": [
+   [
+    "Platform Type",
+    "No-code workflow automation and AI orchestration platform",
+    "Decision Intelligence platform with iPaaS + DI suites."
+   ],
+   [
+    "Data Model",
+    "Task/event-based Zaps across applications",
+    "Marketing-mapped, source-normalized, decision-ready model using TEMS."
+   ],
+   [
+    "Integration Architecture",
+    "9,000+ app integrations, webhooks, API actions, and AI workflows",
+    "500+ connectors, custom connectors/destinations, ETL/ELT/TEMS automation."
+   ],
+   [
+    "AI / ML Layer",
+    "AI workflow/agent orchestration; not analytics/marketing science AI",
+    "MADi conversational AI plus 200+ marketing/data science models."
+   ],
+   [
+    "Data Warehouse",
+    "No included analytics warehouse",
+    "Included secure Amazon Redshift multi-tenant warehouse."
+   ],
+   [
+    "Reporting Infrastructure",
+    "Zap/task history and workflow monitoring, not BI dashboards",
+    "400+ SMART dashboards, scorecards, widgets, alerts, and embedded analytics."
+   ],
+   [
+    "Security & Compliance",
+    "Enterprise/security features vary by plan; confirm for regulated use",
+    "SOC 2 Type II / ISO claims should be verified before external publication."
+   ],
+   [
+    "Scalability / TCO",
+    "Scales by task volume; low entry cost but task count can grow quickly",
+    "Flat-fee packaging reduces connector, warehouse, support, and engineering sprawl."
+   ]
+  ],
+  "challenges": [
+   "1  Automation Is Not Data InfrastructureZapier moves events between apps but does n\nAutomation Is Not Data InfrastructureZapier moves events between apps but does not provide governed marketing data modeling, warehouse, or attribution.",
+   "2  Task-Based Cost GrowthHigh-volume automations can create billing surprises.\nTask-Based Cost GrowthHigh-volume automations can create billing surprises.",
+   "3  Fragile Pseudo-PipelinesTeams often build reporting workflows from many Zaps, cr\nFragile Pseudo-PipelinesTeams often build reporting workflows from many Zaps, creating brittle processes.",
+   "4  No Marketing ScienceZapier has no native MMM, MTA, incrementality, RFM/LTV, or M\nNo Marketing ScienceZapier has no native MMM, MTA, incrementality, RFM/LTV, or MADi recommendations."
+  ],
+  "value": [
+   "✓  Draw the LineUse Zapier for task triggers; use MADTECH.AI for trusted analytics\nDraw the LineUse Zapier for task triggers; use MADTECH.AI for trusted analytics and decisioning.",
+   "✓  Offer Fixed DI CostMADTECH.AI’s flat model is easier to forecast for data/analyt\nOffer Fixed DI CostMADTECH.AI’s flat model is easier to forecast for data/analytics use cases.",
+   "✓  Replace with PipelinesMADTECH.AI provides managed connectors, transformations, d\nReplace with PipelinesMADTECH.AI provides managed connectors, transformations, diagnostics, and alerts.",
+   "✓  Lead with ModelsMake the conversation about decisions rather than tasks.\nLead with ModelsMake the conversation about decisions rather than tasks."
+  ],
+  "difference": [
+   "Pricing Transparency\nFlat, tiered pricing with no hidden connector, destination, or data fees.",
+   "Built-In Secure Data Warehouse\nPre-configured Amazon Redshift warehouse included.",
+   "Decision Intelligence\nBeyond reporting: root-cause analysis, predictive models, and prescriptive recommendations.",
+   "Seamless Data Integration\n500+ sources with automated ETL/ELT/TEMS and custom connectors.",
+   "Open & Interoperable\nWorks with existing BI and warehouse ecosystems; avoids lock-in.",
+   "Conversational AI (MADi)\nPlain-English insights and next-best actions for business users."
+  ],
+  "reviews": {
+   "ratings": {},
+   "period": "Reported in the July 2026 source edition",
+   "note": ""
+  },
+  "source": "MADTECH_vs_Zapier_Battlecard.docx",
+  "origin": "Supplied battlecard",
+  "edition": "July 2026",
+  "citations": [
+   {
+    "label": "[1] Zapier Homepage. AI workflows, agents, and 9,000+ apps.URL:",
+    "url": "https://zapier.com/"
+   },
+   {
+    "label": "[2] Zapier Pricing. Task tiers, pay-as-you-go, and app integration claims.URL:",
+    "url": "https://zapier.com/pricing"
+   },
+   {
+    "label": "[3] Zapier G2 Reviews. G2 product positioning and review themes.URL:",
+    "url": "https://www.g2.com/products/zapier/reviews"
+   },
+   {
+    "label": "[4] Zapier Workflow Orchestration Blog. 9,000+ apps and AI orchestration narrative.URL:",
+    "url": "https://zapier.com/blog/workflow-orchestration-tools/"
+   },
+   {
+    "label": "[5] Celigo Zapier Alternatives Blog. Third-party task-based pricing commentary.URL:",
+    "url": "https://www.celigo.com/blog/zapier-alternatives/"
+   },
+   {
+    "label": "[6] MADTECH.AI Overview. 500+ data sources, 400+ dashboards, real-time visualization, AI-powered insights, and 24/7/365 support.URL:",
+    "url": "https://madtech.ai/overview/"
+   },
+   {
+    "label": "[7] MADTECH.AI Plans and Pricing. Public MADTECH.AI suite pricing and 15-day free trial.URL:",
+    "url": "https://madtech.ai/plans-and-pricing/"
+   },
+   {
+    "label": "[8] MADTECH.AI Marketing Effectiveness Module. Marketing effectiveness module and eight proprietary marketing models.URL:",
+    "url": "https://madtech.ai/mem/"
+   }
+  ]
+ }
+]
